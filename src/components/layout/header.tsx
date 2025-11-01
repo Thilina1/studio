@@ -35,6 +35,7 @@ export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [time, setTime] = useState('');
+  const [weather, setWeather] = useState('21');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,13 +52,30 @@ export function Header() {
       setTime(sriLankaTime);
     };
 
+    const fetchWeather = async () => {
+        try {
+            const response = await fetch('https://wttr.in/Kandy?format=j1');
+            if (!response.ok) {
+              throw new Error('Weather data not available');
+            }
+            const data = await response.json();
+            setWeather(data.current_condition[0].temp_C);
+        } catch (error) {
+            console.error("Failed to fetch weather:", error);
+            // Keep default weather
+        }
+    };
+
     window.addEventListener('scroll', handleScroll);
     updateTime();
+    fetchWeather();
     const timerId = setInterval(updateTime, 60000); // Update every minute
+    const weatherTimerId = setInterval(fetchWeather, 30 * 60 * 1000); // Update weather every 30 mins
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
       clearInterval(timerId);
+      clearInterval(weatherTimerId);
     };
   }, []);
 
@@ -72,7 +90,7 @@ export function Header() {
             "flex justify-end items-center h-10 text-xs font-light gap-6 border-b transition-all duration-300",
             isScrolled ? 'border-gray-200 hidden' : 'border-white/20'
         )}>
-            <div className='flex items-center gap-2'><Thermometer size={14}/><span>21 °C</span></div>
+            <div className='flex items-center gap-2'><Thermometer size={14}/><span>{weather} °C</span></div>
             <span>{time}</span>
             <div className='flex items-center gap-2'><MessengerIcon className="w-4 h-4" /><span>@Victora</span></div>
             <div className='flex items-center gap-2'><WhatsAppIcon className="w-4 h-4"/><span>+94 76 986 8072</span></div>
