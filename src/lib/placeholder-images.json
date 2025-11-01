@@ -2,33 +2,33 @@
   "placeholderImages": [
     {
       "id": "hero-estate",
-      "description": "A luxury hotel estate with a lush green lawn and hills in the background.",
-      "imageUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3RlbCUyMGVzdGF0ZXxlbnwwfHx8fDE3NjIxMTk2NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hotel estate"
+      "description": "A luxury hotel in Kandy, Sri Lanka with a pool overlooking mountains.",
+      "imageUrl": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3RlbCUyMHNyJTIwbGFua2F8ZW58MHx8fHwxNzYyODU0MTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sri lanka hotel"
     },
     {
       "id": "about-us-image",
-      "description": "Elegant lounge area in a colonial-style bungalow.",
-      "imageUrl": "https://images.unsplash.com/photo-1582609955288-ee637f993957?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb2xvbmlhbCUyMGludGVyaW9yfGVufDB8fHx8MTc2MjAwNDMxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "colonial interior"
+      "description": "Temple of the Tooth in Kandy, Sri Lanka.",
+      "imageUrl": "https://images.unsplash.com/photo-1574706533596-98c582743890?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrYW5keSUyMHNyJTIwbGFua2F8ZW58MHx8fHwxNzYyODU0MTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kandy sri lanka"
     },
     {
       "id": "accommodation-1",
-      "description": "Deluxe Room in a luxury hotel.",
-      "imageUrl": "https://images.unsplash.com/photo-1617098900591-3f90928e8c54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsdXh1cnklMjBiZWRyb29tfGVufDB8fHx8MTc2MTk1ODc1MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "luxury bedroom"
+      "description": "Deluxe Room in a luxury hotel with a view of a tea plantation.",
+      "imageUrl": "https://images.unsplash.com/photo-1549638787-a35fb2913431?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzaWxrcyUyMHNyJTIwbGFua2F8ZW58MHx8fHwxNzYyODU1NTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury bedroom sri lanka"
     },
     {
       "id": "accommodation-2",
-      "description": "Superior Suite in a luxury hotel.",
-      "imageUrl": "https://images.unsplash.com/photo-1659413762392-dc572af14512?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aG90ZWwlMjBzdWl0ZXxlbnwwfHx8fDE3NjE5NTYyNzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hotel suite"
+      "description": "Hotel suite with traditional Sri Lankan decor.",
+      "imageUrl": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxob3RlbCUyMHJvb218ZW58MHx8fHwxNzYyODU1MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sri lankan hotel room"
     },
     {
       "id": "accommodation-3",
-      "description": "Garden Villa in a luxury hotel.",
-      "imageUrl": "https://images.unsplash.com/photo-1654612677586-9746c873fda0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxnYXJkZW4lMjB2aWxsYXxlbnwwfHx8fDE3NjIwMDQzMTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "garden villa"
+      "description": "A train passing over the Nine Arch Bridge in Sri Lanka.",
+      "imageUrl": "https://images.unsplash.com/photo-1531657281634-a8d077973718?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuaW5lJTIwYXJjaCUyMGJyaWRnZXxlbnwwfHx8fDE3NjI4NTQzNTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nine arch bridge"
     }
   ]
 }
