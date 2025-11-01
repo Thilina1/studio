@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw } from 'lucide-react';
+import { Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 
@@ -47,13 +47,35 @@ const experienceDetails = [
     title: 'Pahangala Hike',
     description: 'The trek heads though the forests to a scenic mountain top where you will love the views. Our guide will accompany you on this adventure.'
   }
-]
+];
+
+const testimonials = [
+  {
+    id: 'testimonial-1',
+    name: 'John Doe',
+    location: 'New York, USA',
+    quote: 'An unforgettable stay! The colonial charm, combined with modern luxury, made our trip to Kandy truly special. The views are breathtaking, and the service is impeccable. We felt like royalty.'
+  },
+  {
+    id: 'testimonial-2',
+    name: 'Emily Williams',
+    location: 'London, UK',
+    quote: 'Victoria Retreat is a gem. The serene environment and the beautifully restored bungalow provided the perfect escape. The staff went above and beyond to make our stay comfortable. Highly recommended!'
+  },
+  {
+    id: 'testimonial-3',
+    name: 'David Chen',
+    location: 'Sydney, Australia',
+    quote: 'From the moment we arrived, we were captivated by the elegance and tranquility of this place. The personalized experiences and the attention to detail are what set this hotel apart. A must-visit in Sri Lanka.'
+  }
+];
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
   const aboutImage = PlaceHolderImages.find((p) => p.id === 'about-us-image');
   const accommodationImages = PlaceHolderImages.filter(p => p.id.startsWith('accommodation-'));
   const experienceImages = PlaceHolderImages.filter(p => p.id.startsWith('experience-'));
+  const testimonialImages = PlaceHolderImages.filter(p => p.id.startsWith('testimonial-'));
 
 
   return (
@@ -285,6 +307,61 @@ export default function Home() {
               VIEW ALL EXPERIENCES <RefreshCw className="w-4 h-4 ml-2" />
             </Button>
           </div>
+        </div>
+      </section>
+      
+      <section className="py-20 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <p className="text-sm tracking-[0.2em] text-primary">TESTIMONIALS</p>
+            <h2 className="font-headline text-4xl text-foreground mt-2">What Our Guests Say</h2>
+          </div>
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full max-w-4xl mx-auto"
+          >
+            <CarouselContent>
+              {testimonials.map((testimonial, index) => {
+                const image = testimonialImages.find(img => img.id === testimonial.id);
+                return (
+                  <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/1">
+                    <div className="p-1">
+                      <div className="bg-background p-8 md:p-12 text-center flex flex-col md:flex-row items-center gap-8">
+                        {image && (
+                          <div className="relative h-32 w-32 md:h-48 md:w-48 rounded-full overflow-hidden shrink-0">
+                            <Image
+                              src={image.imageUrl}
+                              alt={testimonial.name}
+                              fill
+                              className="object-cover"
+                              data-ai-hint={image.imageHint}
+                            />
+                          </div>
+                        )}
+                        <div className="text-left">
+                          <div className="flex mb-2">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />
+                              ))}
+                          </div>
+                          <p className="text-muted-foreground italic leading-relaxed mb-4">
+                            "{testimonial.quote}"
+                          </p>
+                          <h3 className="font-bold text-foreground text-lg">{testimonial.name}</h3>
+                          <p className="text-sm text-muted-foreground">{testimonial.location}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground" />
+            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground" />
+          </Carousel>
         </div>
       </section>
 
