@@ -327,7 +327,7 @@ export default function Home() {
               {testimonials.map((testimonial, index) => {
                 const image = testimonialImages.find(img => img.id === testimonial.id);
                 return (
-                  <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/1">
+                  <CarouselItem key={testimonial.id}>
                     <div className="p-1">
                       <div className="bg-background p-8 md:p-12 text-center flex flex-col md:flex-row items-center gap-8">
                         {image && (
