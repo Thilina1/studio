@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-lobby",
-      "description": "A luxury hotel exterior with a lush green lawn and hills in the background.",
-      "imageUrl": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3RlbCUyMGV4dGVyaW9yfGVufDB8fHx8MTc2MjExOTY3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "hotel exterior"
+      "id": "hero-estate",
+      "description": "A luxury hotel estate with a lush green lawn and hills in the background.",
+      "imageUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3RlbCUyMGVzdGF0ZXxlbnwwfHx8fDE3NjIxMTk2NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel estate"
     }
   ]
 }
