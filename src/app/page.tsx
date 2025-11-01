@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Gift, Handshake, Map, Tag, Separator } from 'lucide-react';
+import { Gift, Handshake, Map, Tag, Bed, Building2 } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 
@@ -145,6 +145,26 @@ export default function Home() {
                 />
               </div>
             )}
+          </div>
+        </div>
+      </section>
+      
+       <section className="py-20 bg-secondary">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <p className="text-primary tracking-widest mb-4">ACCOMMODATION</p>
+          <h2 className="font-headline text-4xl text-foreground mb-6">Tropical Tranquility and Contemporary Elegance</h2>
+          <p className="text-muted-foreground leading-relaxed mb-12 max-w-3xl mx-auto">
+            Experience Bawa's tropical modernist design with breathtaking lake views and lush jungle canopies just minutes from iconic cultural landmarks like the Dambulla Cave Temples and Sigiriya Rock Fortress. Relaxing serene rooms and suites which blend nature, exclusivity and contemporary comforts.
+          </p>
+          <div className="flex justify-center items-center gap-8">
+            <div className="flex items-center gap-3">
+              <Bed className="h-8 w-8 text-primary" />
+              <span className="text-foreground font-semibold">137 Rooms</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <Building2 className="h-8 w-8 text-primary" />
+              <span className="text-foreground font-semibold">15 Suites</span>
+            </div>
           </div>
         </div>
       </section>
