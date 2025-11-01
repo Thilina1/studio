@@ -29,7 +29,7 @@ export default function Home() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white z-10 w-full px-4">
             <div className="flex flex-col items-center justify-center">
                 <h1 className="font-headline text-6xl md:text-8xl tracking-wider font-normal text-white/90">
-                     Victoria Regent
+                     victoria Retreat 
                 </h1>
                 <p className="mt-2 text-xl md:text-2xl text-white/80">
                     Elegance amidst the hills
@@ -40,22 +40,23 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 right-0 z-20 p-4">
             <BookingForm />
         </div>
+      </section>
 
-        <div className="absolute top-48 left-8 z-20 space-y-4">
-          <div className="w-24 h-24 bg-red-700 rounded-full flex flex-col items-center justify-center text-white p-2 text-center">
-             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" >
-                <path d="m12 5 1.5 2.5 3 1.5-3 1.5L12 13l-1.5-2.5-3-1.5 3-1.5L12 5Z"/>
-                <path d="m5 2 1.5 2.5 3 1.5-3 1.5L5 8.5 3.5 6l-3-1.5 3-1.5L5 2Z"/>
-                <path d="m19 16 1.5 2.5 3 1.5-3 1.5L19 24l-1.5-2.5-3-1.5 3-1.5L19 16Z"/>
-             </svg>
-            <span className="font-bold text-sm leading-tight mt-1">MICHELIN</span>
-            <span className="text-xs">2025</span>
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <div className="flex items-center justify-center mb-4">
+            <div className="flex-grow border-t border-gray-300"></div>
+            <span className="px-4 text-sm tracking-widest text-muted-foreground">TEA ESTATE BUNGALOW</span>
+            <div className="flex-grow border-t border-gray-300"></div>
           </div>
-          <div className="w-24 h-24 bg-white rounded-full flex flex-col items-center justify-center text-black p-2 text-center">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L12 2C6.47715 2 2 6.47715 2 12L2 12C2 17.5228 6.47715 22 12 22L12 22C17.5228 22 22 17.5228 22 12L22 12C22 6.47715 17.5228 2 12 2Z" /><path d="M15 9.5C15 8.11929 13.6569 7 12 7C10.3431 7 9 8.11929 9 9.5" /><path d="M9 13.5C9 12.1193 10.3431 11 12 11C13.6569 11 15 12.1193 15 13.5" /><path d="M9.34998 17.5C10.2647 18.0645 11.1116 18.3364 12 18.3364C12.8884 18.3364 13.7353 18.0645 14.65 17.5" /><path d="M17.41 15.5C17.7923 14.9351 18 14.2858 18 13.5C18 12.1331 17.3073 11.0264 16.42 10.34" /><path d="M7.58002 10.34C6.69272 11.0264 6 12.1331 6 13.5C6 14.2858 6.20769 14.9351 6.59002 15.5" /></svg>
-            <span className="font-bold text-sm text-center leading-tight">WINNER</span>
-            <span className="font-bold text-2xl text-red-700">SATA</span>
-            <span className="text-xs">2025</span>
+          <h2 className="font-headline text-5xl text-foreground mb-6">Ayubowan to W15 Hanthana Estate</h2>
+          <div className="text-muted-foreground leading-relaxed space-y-4">
+            <p>
+              Step into the distinguished world of W15 Hanthana Estate, a boutique hotel in Kandy where colonial elegance lingers in the highland air. This restored tea estate bungalow in the Hanthana region offers modern travellers a retreat infused with charm and timeless ease. Guests can enjoy the comforts complete with personal touches and serene private spaces. Surrounded by hills and forests, the estate provides scenic views and landscapes that captivate at every glance, making it one of the most scenic places to be. Each room and veranda is thoughtfully appointed, reflecting luxury in the hills, where heritage details meet contemporary indulgence.
+            </p>
+            <p>
+              Allow the hills to set the rhythm of your stay, and discover a residence where every corner tells a story of gracious living. Plan your escape and experience heritage, hospitality and highland splendour in one unforgettable stay.
+            </p>
           </div>
         </div>
       </section>

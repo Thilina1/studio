@@ -5,7 +5,7 @@ import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Victoria Regent',
+  title: 'victoria Retreat ',
   description: 'Elegance amidst the hills.',
 };
 

@@ -104,7 +104,7 @@ export function Header() {
                 )}>
                     
                 </span>
-                <span className={cn("text-xs tracking-[0.2em] -mt-1 transition-colors", isScrolled ? 'text-foreground' : 'text-white')}>Victoria Regent</span>
+                <span className={cn("text-xs tracking-[0.2em] -mt-1 transition-colors", isScrolled ? 'text-foreground' : 'text-white')}>victoria Retreat </span>
                 <span className={cn("text-xs tracking-[0.3em] font-light transition-colors", isScrolled ? 'text-foreground' : 'text-white')}>KANDY</span>
             </div>
             </Link>
