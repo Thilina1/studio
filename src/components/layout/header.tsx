@@ -34,13 +34,31 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [time, setTime] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+
+    const updateTime = () => {
+      const sriLankaTime = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Colombo',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      });
+      setTime(sriLankaTime);
+    };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateTime();
+    const timerId = setInterval(updateTime, 60000); // Update every minute
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearInterval(timerId);
+    };
   }, []);
 
   return (
@@ -55,9 +73,8 @@ export function Header() {
             isScrolled ? 'border-gray-200 hidden' : 'border-white/20'
         )}>
             <div className='flex items-center gap-2'><Thermometer size={14}/><span>21 °C</span></div>
-            <span>6:22 PM</span>
-            <div className='flex items-center gap-2'><RefreshCw size={14}/><span>360° VIEW</span></div>
-            <div className='flex items-center gap-2'><MessengerIcon className="w-4 h-4" /><span>@W15HANTHANA</span></div>
+            <span>{time}</span>
+            <div className='flex items-center gap-2'><MessengerIcon className="w-4 h-4" /><span>@Victora</span></div>
             <div className='flex items-center gap-2'><WhatsAppIcon className="w-4 h-4"/><span>+94 76 986 8072</span></div>
         </div>
       
