@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-lobby",
-      "description": "A luxury hotel lobby with modern furniture and warm lighting.",
-      "imageUrl": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBob3RlbHxlbnwwfHx8fDE3NjIwMDM4MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "luxury hotel"
+      "description": "A luxury hotel exterior with a lush green lawn and hills in the background.",
+      "imageUrl": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3RlbCUyMGV4dGVyaW9yfGVufDB8fHx8MTc2MjExOTY3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel exterior"
     }
   ]
 }

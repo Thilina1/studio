@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['Playfair Display', 'serif'],
+        body: ['Mulish', 'sans-serif'],
+        headline: ['Marcellus', 'serif'],
         code: ['monospace'],
       },
       colors: {

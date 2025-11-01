@@ -1,49 +1,14 @@
+'use client';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import {
-  ArrowRight,
-  CalendarCheck,
-  UtensilsCrossed,
-  Sparkles,
-  MessageSquare,
-} from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const features = [
-  {
-    title: 'Your Reservation',
-    description: 'View and manage your booking details.',
-    href: '/reservation',
-    icon: <CalendarCheck className="h-8 w-8 text-primary" />,
-  },
-  {
-    title: 'Room Service',
-    description: 'Order meals and refreshments to your room.',
-    href: '/room-service',
-    icon: <UtensilsCrossed className="h-8 w-8 text-primary" />,
-  },
-  {
-    title: 'Hotel Amenities',
-    description: 'Explore our facilities and services.',
-    href: '/amenities',
-    icon: <Sparkles className="h-8 w-8 text-primary" />,
-  },
-  {
-    title: 'Contact Staff',
-    description: 'Get in touch with us for any assistance.',
-    href: '/contact',
-    icon: <MessageSquare className="h-8 w-8 text-primary" />,
-  },
-];
+import { BookingForm } from '@/components/booking-form';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-lobby');
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[70vh] min-h-[500px] w-full">
+      <section className="relative h-screen min-h-[700px] w-full">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -54,57 +19,36 @@ export default function Home() {
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
-          <h1 className="font-headline text-5xl md:text-7xl font-black drop-shadow-lg">
-            Welcome to Your Oasis
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl text-neutral-200 drop-shadow-md">
-            Experience unparalleled luxury and comfort at StayHaven. Your
-            perfect getaway starts here.
-          </p>
-          <Button asChild size="lg" className="mt-8 rounded-full">
-            <Link href="#features">
-              Explore Your Stay <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+        <div className="absolute inset-0 bg-black/30" />
+        
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white z-10 w-full px-4">
+            <div className="flex flex-col items-center justify-center">
+                <h1 className="font-headline text-6xl md:text-8xl tracking-wider font-normal">
+                    W15 HANTHANA ESTATE
+                </h1>
+                <p className="mt-2 text-xl md:text-2xl">
+                    Elegance amidst the hills
+                </p>
+            </div>
         </div>
-      </section>
+        
+        <div className="absolute bottom-0 left-0 right-0 z-20 p-4">
+            <BookingForm />
+        </div>
 
-      <section id="features" className="w-full py-16 md:py-24 bg-background">
-        <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-headline text-4xl font-bold">At Your Service</h2>
-            <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Everything you need for a memorable stay is just a tap away.
-            </p>
+        <div className="absolute top-40 left-8 z-20 space-y-4">
+          <div className="w-24 h-24 bg-red-700 rounded-full flex flex-col items-center justify-center text-white p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 6h2v5h-2zm0 7h2v2h-2z" /></svg>
+            <span className="font-bold text-sm">MICHELIN</span>
+            <span className="text-xs">2025</span>
           </div>
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((feature) => (
-              <Link
-                key={feature.title}
-                href={feature.href}
-                className="block group"
-              >
-                <Card className="h-full bg-card p-6 rounded-xl border-2 border-transparent hover:border-primary transition-all duration-300 shadow-md hover:shadow-primary/20 hover:-translate-y-2">
-                  <CardContent className="p-0 flex flex-col items-start justify-start space-y-4">
-                    {feature.icon}
-                    <h3 className="font-headline text-2xl font-bold">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground flex-grow">
-                      {feature.description}
-                    </p>
-                    <div className="flex items-center text-primary font-bold">
-                      <span>Explore</span>
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
+          <div className="w-24 h-24 bg-white rounded-full flex flex-col items-center justify-center text-black p-2">
+            <span className="font-bold text-sm text-center leading-tight">WINNER</span>
+            <span className="font-bold text-2xl text-red-700">SATA</span>
+            <span className="text-xs">2025</span>
           </div>
         </div>
+
       </section>
     </div>
   );
