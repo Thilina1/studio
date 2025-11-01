@@ -51,8 +51,8 @@ export function Header() {
       <div className="container mx-auto px-4">
         {/* Top Bar */}
         <div className={cn(
-            "flex justify-end items-center h-10 text-xs font-light gap-6 border-b",
-            isScrolled ? 'border-gray-200' : 'border-white/20'
+            "flex justify-end items-center h-10 text-xs font-light gap-6 border-b transition-all duration-300",
+            isScrolled ? 'border-gray-200 hidden' : 'border-white/20'
         )}>
             <div className='flex items-center gap-2'><Thermometer size={14}/><span>21 °C</span></div>
             <span>6:22 PM</span>
@@ -61,17 +61,17 @@ export function Header() {
             <div className='flex items-center gap-2'><WhatsAppIcon className="w-4 h-4"/><span>+94 76 986 8072</span></div>
         </div>
       
-        <div className="flex h-24 items-center justify-between">
+        <div className={cn("flex h-24 items-center justify-between transition-all duration-300", isScrolled && 'h-20')}>
             <Link href="/" className="flex items-start gap-3">
             <div className="flex flex-col items-start">
                 <span className={cn(
-                    "font-headline text-5xl font-normal tracking-wider",
+                    "font-headline text-5xl font-normal tracking-wider transition-colors",
                     isScrolled ? 'text-red-700' : 'text-white'
                 )}>
                     W15
                 </span>
-                <span className={cn("text-xs tracking-[0.2em] -mt-1", isScrolled ? 'text-black' : 'text-white')}>HANTHANA ESTATE</span>
-                <span className={cn("text-xs tracking-[0.3em] font-light", isScrolled ? 'text-black' : 'text-white')}>KANDY</span>
+                <span className={cn("text-xs tracking-[0.2em] -mt-1 transition-colors", isScrolled ? 'text-black' : 'text-white')}>HANTHANA ESTATE</span>
+                <span className={cn("text-xs tracking-[0.3em] font-light transition-colors", isScrolled ? 'text-black' : 'text-white')}>KANDY</span>
             </div>
             </Link>
 

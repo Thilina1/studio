@@ -2,9 +2,14 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
+  const aboutImage = PlaceHolderImages.find((p) => p.id === 'about-us-image');
+  const accommodationImages = PlaceHolderImages.filter(p => p.id.startsWith('accommodation-'));
+
 
   return (
     <div className="flex flex-col">
@@ -53,8 +58,70 @@ export default function Home() {
             <span className="text-xs">2025</span>
           </div>
         </div>
-
       </section>
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+          <div className="text-foreground">
+            <h2 className="font-headline text-4xl text-primary mb-4">A Legacy of Luxury</h2>
+            <p className="mb-4">
+              W15 Hanthana is a beautifully restored colonial bungalow, offering a unique blend of classic elegance and modern comfort. Set amidst the picturesque Hanthana mountain range, our estate provides a tranquil escape with breathtaking views and impeccable service.
+            </p>
+            <p className="mb-6">
+              Experience the rich history and natural beauty of Kandy, while indulging in the luxurious amenities and personalized care that define the W15 experience.
+            </p>
+            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+              Discover Our Story
+            </Button>
+          </div>
+          <div>
+            {aboutImage && (
+              <Image
+                src={aboutImage.imageUrl}
+                alt={aboutImage.description}
+                width={600}
+                height={400}
+                className="rounded-lg shadow-lg object-cover"
+                data-ai-hint={aboutImage.imageHint}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-secondary/20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-4xl text-primary">Our Accommodations</h2>
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
+              Each of our rooms and suites is designed to provide the utmost comfort and luxury, with stunning views of the surrounding landscape.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {accommodationImages.map((image) => (
+              <div key={image.id} className="group overflow-hidden rounded-lg shadow-lg">
+                <div className="relative h-64">
+                    <Image
+                    src={image.imageUrl}
+                    alt={image.description}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    data-ai-hint={image.imageHint}
+                    />
+                </div>
+                <div className="p-6 bg-card">
+                  <h3 className="font-headline text-2xl text-card-foreground">{image.description.split(' in a ')[0]}</h3>
+                  <p className="text-muted-foreground mt-2">Spacious room with a king-sized bed, private balcony, and mountain views.</p>
+                  <Button variant="link" className="p-0 mt-4 text-primary h-auto">
+                    View Details <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }
