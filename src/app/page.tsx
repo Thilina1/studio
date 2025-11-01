@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star } from 'lucide-react';
+import { Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 
@@ -76,6 +76,7 @@ export default function Home() {
   const accommodationImages = PlaceHolderImages.filter(p => p.id.startsWith('accommodation-'));
   const experienceImages = PlaceHolderImages.filter(p => p.id.startsWith('experience-'));
   const testimonialImages = PlaceHolderImages.filter(p => p.id.startsWith('testimonial-'));
+  const diningImage = PlaceHolderImages.find(p => p.id === 'dining-wine');
 
 
   return (
@@ -274,6 +275,41 @@ export default function Home() {
 
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-8 items-center border p-4">
+            <div className="p-8 text-center">
+              <p className="text-sm tracking-[0.2em] text-muted-foreground">UNFORGETTABLE</p>
+              <h2 className="font-headline text-4xl text-foreground mt-2">WINE &amp; DINE</h2>
+              <div className="flex justify-center my-4">
+                <div className="w-24 h-px bg-primary relative">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-2 h-2 bg-primary rotate-45"></div>
+                  </div>
+                </div>
+              </div>
+              <p className="text-muted-foreground leading-relaxed max-w-sm mx-auto mb-8">
+                Enjoy our exquisite range of dishes ranging from Italian, Western, Sri Lankan specialities. Drinks that refresh your mind and soul specially tailor made for you.
+              </p>
+              <Button variant="outline" className="rounded-none border-primary text-primary hover:bg-primary hover:text-white">
+                FIND OUT MORE <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+            {diningImage && (
+              <div className="relative h-96 min-h-[300px]">
+                <Image
+                  src={diningImage.imageUrl}
+                  alt={diningImage.description}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={diningImage.imageHint}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-secondary">
+        <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <p className="text-sm tracking-[0.2em] text-muted-foreground">UNFORGETTABLE</p>
             <h2 className="font-headline text-4xl text-foreground mt-2">EXPERIENCES</h2>
@@ -310,7 +346,7 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <p className="text-sm tracking-[0.2em] text-primary">TESTIMONIALS</p>
@@ -329,7 +365,7 @@ export default function Home() {
                 return (
                   <CarouselItem key={testimonial.id}>
                     <div className="p-1">
-                      <div className="bg-background p-8 md:p-12 text-center flex flex-col md:flex-row items-center gap-8">
+                      <div className="bg-secondary/50 p-8 md:p-12 text-center flex flex-col md:flex-row items-center gap-8">
                         {image && (
                           <div className="relative h-32 w-32 md:h-48 md:w-48 rounded-full overflow-hidden shrink-0">
                             <Image
@@ -359,8 +395,8 @@ export default function Home() {
                 );
               })}
             </CarouselContent>
-            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground" />
-            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground" />
+            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground hidden md:flex" />
+            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground hidden md:flex" />
           </Carousel>
         </div>
       </section>
