@@ -28,16 +28,16 @@ export default function Home() {
         
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white z-10 w-full px-4">
             <div className="flex flex-col items-center justify-center">
-                <h1 className="font-headline text-6xl md:text-8xl tracking-wider font-normal text-white/90">
+                <h1 className="font-headline text-5xl md:text-8xl tracking-wider font-normal text-white/90">
                      victoria Retreat 
                 </h1>
-                <p className="mt-2 text-xl md:text-2xl text-white/80">
+                <p className="mt-2 text-lg md:text-2xl text-white/80">
                     Elegance amidst the hills
                 </p>
             </div>
         </div>
         
-        <div className="absolute bottom-0 left-0 right-0 z-20 p-4">
+        <div className="absolute bottom-0 left-0 right-0 z-20 p-4 md:px-4">
             <BookingForm />
         </div>
       </section>
@@ -49,10 +49,10 @@ export default function Home() {
             <span className="px-4 text-sm tracking-widest text-muted-foreground">TEA ESTATE BUNGALOW</span>
             <div className="flex-grow border-t border-gray-300"></div>
           </div>
-          <h2 className="font-headline text-5xl text-foreground mb-6">Ayubowan to W15 Hanthana Estate</h2>
+          <h2 className="font-headline text-5xl text-foreground mb-6">Ayubowan to victoria Retreat </h2>
           <div className="text-muted-foreground leading-relaxed space-y-4">
             <p>
-              Step into the distinguished world of W15 Hanthana Estate, a boutique hotel in Kandy where colonial elegance lingers in the highland air. This restored tea estate bungalow in the Hanthana region offers modern travellers a retreat infused with charm and timeless ease. Guests can enjoy the comforts complete with personal touches and serene private spaces. Surrounded by hills and forests, the estate provides scenic views and landscapes that captivate at every glance, making it one of the most scenic places to be. Each room and veranda is thoughtfully appointed, reflecting luxury in the hills, where heritage details meet contemporary indulgence.
+              Step into the distinguished world of victoria Retreat , a boutique hotel in Kandy where colonial elegance lingers in the highland air. This restored tea estate bungalow in the Hanthana region offers modern travellers a retreat infused with charm and timeless ease. Guests can enjoy the comforts complete with personal touches and serene private spaces. Surrounded by hills and forests, the estate provides scenic views and landscapes that captivate at every glance, making it one of the most scenic places to be. Each room and veranda is thoughtfully appointed, reflecting luxury in the hills, where heritage details meet contemporary indulgence.
             </p>
             <p>
               Allow the hills to set the rhythm of your stay, and discover a residence where every corner tells a story of gracious living. Plan your escape and experience heritage, hospitality and highland splendour in one unforgettable stay.
