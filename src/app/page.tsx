@@ -132,7 +132,7 @@ export default function Home() {
 
       <section className="py-16 bg-secondary">
         <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-16 text-center">
                 <div className="flex flex-col items-center justify-center">
                     <div className="flex items-end">
                         <span className="font-headline text-6xl text-primary tracking-tighter">15</span>
@@ -397,6 +397,8 @@ export default function Home() {
 
     </div>
   );
+
+    
 
     
 
