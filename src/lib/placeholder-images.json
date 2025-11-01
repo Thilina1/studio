@@ -9,13 +9,13 @@
     {
       "id": "about-us-image",
       "description": "Temple of the Tooth in Kandy, Sri Lanka.",
-      "imageUrl": "https://images.unsplash.com/photo-1574706533596-98c582743890?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrYW5keSUyMHNyJTIwbGFua2F8ZW58MHx8fHwxNzYyODU0MTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1642095012245-bda8033e8ee3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxrYW5keSUyMHNyaSUyMGxhbmthfGVufDB8fHx8MTc2MjAxNTM5MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kandy sri lanka"
     },
     {
       "id": "accommodation-1",
       "description": "Deluxe Room in a luxury hotel with a view of a tea plantation.",
-      "imageUrl": "https://images.unsplash.com/photo-1549638787-a35fb2913431?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzaWxrcyUyMHNyJTIwbGFua2F8ZW58MHx8fHwxNzYyODU1NTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1633605015660-b0f2dbad3bf2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBiZWRyb29tJTIwc3JpJTIwbGFua2F8ZW58MHx8fHwxNzYyMDE1MzkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "luxury bedroom sri lanka"
     },
     {
@@ -27,7 +27,7 @@
     {
       "id": "accommodation-3",
       "description": "A train passing over the Nine Arch Bridge in Sri Lanka.",
-      "imageUrl": "https://images.unsplash.com/photo-1531657281634-a8d077973718?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuaW5lJTIwYXJjaCUyMGJyaWRnZXxlbnwwfHx8fDE3NjI4NTQzNTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1581420618659-5c8add1b6a58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuaW5lJTIwYXJjaCUyMGJyaWRnZXxlbnwwfHx8fDE3NjIwMTUzOTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "nine arch bridge"
     }
   ]
