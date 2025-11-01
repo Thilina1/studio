@@ -3,7 +3,34 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Gift, Handshake, Map, Tag } from 'lucide-react';
+import { Gift, Handshake, Map, Tag, Separator } from 'lucide-react';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+
+
+const accommodationDetails = [
+  {
+    id: "accommodation-1",
+    title: "Luxury Panoramic",
+    description: "Perched in the Dambulla Wing, Luxury Panoramic Rooms showcase breathtaking views of Kandalama Lake, Dambulla Rock, and lush jungles.",
+    rooms: "03 Rooms",
+    view: "Lake View"
+  },
+  {
+    id: "accommodation-2",
+    title: "Luxury",
+    description: "Located in the Sigiriya Wing, our Luxury Rooms blend teak wood interiors and contemporary comforts with views of lush jungles, the Kandalama Lake and iconic Sigiriya Rock.",
+    rooms: "30 Rooms",
+    view: "Garden View"
+  },
+  {
+    id: "accommodation-3",
+    title: "Royal Suite",
+    description: "Expansive panoramic views of the lake, jungle and Sigiriya Rock, elegant living spaces and opulent bathrooms featuring 12-jet Jacuzzis.",
+    rooms: "01 Room",
+    view: "Lake And Mountain View"
+  }
+];
+
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
@@ -122,36 +149,66 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 bg-background">
+       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="font-headline text-4xl text-primary">Our Accommodations</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-              Each of our rooms and suites is designed to provide the utmost comfort and luxury, with stunning views of the surrounding landscape.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {accommodationImages.map((image) => (
-              <div key={image.id} className="group overflow-hidden rounded-lg shadow-lg bg-card">
-                <div className="relative h-64">
-                    <Image
-                    src={image.imageUrl}
-                    alt={image.description}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={image.imageHint}
-                    />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-headline text-2xl text-card-foreground">{image.description.split(' in a ')[0]}</h3>
-                  <p className="text-muted-foreground mt-2">Spacious room with a king-sized bed, private balcony, and mountain views.</p>
-                  <Button variant="link" className="p-0 mt-4 text-primary h-auto">
-                    View Details <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {accommodationDetails.map((accommodation) => {
+                const image = accommodationImages.find(img => img.id === accommodation.id);
+                return (
+                  <CarouselItem key={accommodation.id} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1">
+                      <div className="bg-background">
+                        {image && (
+                           <div className="relative h-80">
+                             <Image
+                               src={image.imageUrl}
+                               alt={accommodation.title}
+                               fill
+                               className="object-cover"
+                               data-ai-hint={image.imageHint}
+                             />
+                           </div>
+                        )}
+                        <div className="p-8 text-center">
+                          <h3 className="font-headline text-3xl text-foreground relative inline-block">
+                            {accommodation.title}
+                            <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-1/4 border-b-2 border-primary"></div>
+                          </h3>
+                          <p className="text-muted-foreground mt-8 text-sm leading-relaxed min-h-[120px]">
+                            {accommodation.description}
+                          </p>
+                          <div className="flex items-center justify-center gap-4 text-sm text-foreground my-8">
+                            <span>{accommodation.rooms}</span>
+                            <div className="w-px h-4 bg-border"></div>
+                            <span>{accommodation.view}</span>
+                          </div>
+                          <div className="flex gap-2 justify-center">
+                            <Button variant="link" className="text-foreground font-semibold tracking-wider hover:text-primary">
+                              MORE DETAILS
+                            </Button>
+                            <Button className="bg-primary text-primary-foreground rounded-sm font-semibold tracking-wider hover:bg-primary/90">
+                              BOOK NOW
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-4">
+                <CarouselPrevious className="static -translate-y-0 rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground" />
+                <CarouselNext className="static -translate-y-0 rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground" />
+            </div>
+          </Carousel>
         </div>
       </section>
 
