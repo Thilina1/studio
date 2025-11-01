@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Gift, Handshake, Map, Tag } from 'lucide-react';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
@@ -61,30 +61,34 @@ export default function Home() {
       </section>
 
       <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-          <div className="text-foreground">
-            <h2 className="font-headline text-4xl text-primary mb-4">A Legacy of Luxury</h2>
-            <p className="mb-4">
-               Hanthana is a beautifully restored colonial bungalow, offering a unique blend of classic elegance and modern comfort. Set amidst the picturesque Hanthana mountain range, our estate provides a tranquil escape with breathtaking views and impeccable service.
-            </p>
-            <p className="mb-6">
-              Experience the rich history and natural beauty of Kandy, while indulging in the luxurious amenities and personalized care that define the  experience.
-            </p>
-            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
-              Discover Our Story
-            </Button>
-          </div>
-          <div>
-            {aboutImage && (
-              <Image
-                src={aboutImage.imageUrl}
-                alt={aboutImage.description}
-                width={600}
-                height={400}
-                className="rounded-lg shadow-lg object-cover"
-                data-ai-hint={aboutImage.imageHint}
-              />
-            )}
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-primary tracking-widest mb-2">YOUR ADVENTURE BEGINS HERE</p>
+          <h2 className="font-headline text-4xl text-foreground mb-12">Enjoy Exclusive Benefits</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+            <div className="flex flex-col items-center">
+              <div className="border border-primary rounded-full p-4 mb-4">
+                <Tag className="h-8 w-8 text-primary" />
+              </div>
+              <p className="font-semibold text-foreground">Best Rates Guaranteed</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="border border-primary rounded-full p-4 mb-4">
+                <Gift className="h-8 w-8 text-primary" />
+              </div>
+              <p className="font-semibold text-foreground">Exclusive Eco-Friendly Experiences</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="border border-primary rounded-full p-4 mb-4">
+                <Map className="h-8 w-8 text-primary" />
+              </div>
+              <p className="font-semibold text-foreground">Cultural And Historical Excursions</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="border border-primary rounded-full p-4 mb-4">
+                <Handshake className="h-8 w-8 text-primary" />
+              </div>
+              <p className="font-semibold text-foreground">Personalized Service And Offers</p>
+            </div>
           </div>
         </div>
       </section>
