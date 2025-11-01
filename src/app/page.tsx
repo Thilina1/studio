@@ -129,36 +129,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-primary tracking-widest mb-2">YOUR ADVENTURE BEGINS HERE</p>
-          <h2 className="font-headline text-4xl text-foreground mb-12">Enjoy Exclusive Benefits</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
-            <div className="flex flex-col items-center">
-              <div className="border border-primary rounded-full p-4 mb-4">
-                <Tag className="h-8 w-8 text-primary" />
-              </div>
-              <p className="font-semibold text-foreground">Best Rates Guaranteed</p>
+      <section className="py-16 bg-secondary">
+        <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div className="flex flex-col items-center justify-center">
+                    <div className="flex items-end">
+                        <span className="font-headline text-6xl text-primary tracking-tighter">15</span>
+                        <span className="font-headline text-2xl text-primary ml-1 mb-1">Mins</span>
+                    </div>
+                    <p className="tracking-[0.2em] text-xs text-muted-foreground mt-1">TO KANDY CITY</p>
+                </div>
+                <div className="flex flex-col items-center justify-center">
+                    <div className="flex items-end">
+                        <span className="font-headline text-6xl text-primary tracking-tighter">2</span>
+                        <span className="font-headline text-2xl text-primary ml-1 mb-1">Hrs</span>
+                    </div>
+                    <p className="tracking-[0.2em] text-xs text-muted-foreground mt-1">TO KNUCKLES</p>
+                </div>
+                <div className="flex flex-col items-center justify-center">
+                    <div className="flex items-end">
+                        <span className="font-headline text-6xl text-primary tracking-tighter">3</span>
+                        <span className="font-headline text-2xl text-primary ml-1 mb-1">Hrs</span>
+                    </div>
+                    <p className="tracking-[0.2em] text-xs text-muted-foreground mt-1">TO COLOMBO</p>
+                </div>
             </div>
-            <div className="flex flex-col items-center">
-              <div className="border border-primary rounded-full p-4 mb-4">
-                <Gift className="h-8 w-8 text-primary" />
-              </div>
-              <p className="font-semibold text-foreground">Exclusive Eco-Friendly Experiences</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="border border-primary rounded-full p-4 mb-4">
-                <Map className="h-8 w-8 text-primary" />
-              </div>
-              <p className="font-semibold text-foreground">Cultural And Historical Excursions</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="border border-primary rounded-full p-4 mb-4">
-                <Handshake className="h-8 w-8 text-primary" />
-              </div>
-              <p className="font-semibold text-foreground">Personalized Service And Offers</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -215,7 +210,6 @@ export default function Home() {
           <Carousel
             opts={{
               align: "start",
-              loop: true,
             }}
             className="w-full"
           >
@@ -355,7 +349,6 @@ export default function Home() {
           <Carousel
             opts={{
               align: "start",
-              loop: true,
             }}
             className="w-full max-w-4xl mx-auto"
           >
@@ -403,4 +396,5 @@ export default function Home() {
 
     </div>
   );
-}
+
+    
