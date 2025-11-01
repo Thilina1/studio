@@ -95,6 +95,34 @@ export default function Home() {
 
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="text-left">
+              <p className="text-primary tracking-widest mb-2">HERITANCE KANDALAMA</p>
+              <h2 className="font-headline text-4xl text-foreground mb-6">A Bawa Masterpiece in the Heart of the Cultural Triangle</h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Designed by renowned architect Geoffrey Bawa, Heritance Kandalama is set in 211 acres of protected forest, in Sri Lanka's cultural triangle, UNESCO Sigiriya as your backdrop. Completed in 1994, this iconic hotel blends modernist design principles with a deep reverence for local heritage and environmental sustainability. From immersive cultural experiences to destination weddings and authentic Sri Lankan dining Heritance Kandalama is your gateway to a world of tranquility and new discoveries.
+              </p>
+              <Button variant="outline" className="rounded-none border-primary text-primary hover:bg-primary hover:text-white">
+                FACT SHEET
+              </Button>
+            </div>
+            {aboutImage && (
+              <div className="relative h-96 rounded-lg overflow-hidden shadow-xl">
+                <Image
+                  src={aboutImage.imageUrl}
+                  alt={aboutImage.description}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={aboutImage.imageHint}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-4xl text-primary">Our Accommodations</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
