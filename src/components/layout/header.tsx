@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
 import { Menu, Phone, RefreshCw, Thermometer } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -113,6 +113,7 @@ export function Header() {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="w-[80vw] bg-background">
+                    <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
                     <nav className="flex flex-col gap-6 mt-10">
                     {navLinks.map((link) => (
                         <SheetClose asChild key={link.href}>
