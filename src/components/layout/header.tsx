@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/s
 import { Menu, Phone, RefreshCw, Thermometer } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 const navLinks = [
   { href: '/', label: 'HOME' },
@@ -33,12 +33,27 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function Header() {
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="absolute top-0 z-50 w-full bg-black/50 text-white">
+    <header className={cn(
+      "w-full z-50 transition-all duration-300",
+      isScrolled ? 'fixed top-0 bg-white text-black shadow-md' : 'absolute top-0 bg-black/50 text-white'
+    )}>
       <div className="container mx-auto px-4">
         {/* Top Bar */}
-        <div className="flex justify-end items-center h-10 text-xs font-light gap-6 border-b border-white/20">
+        <div className={cn(
+            "flex justify-end items-center h-10 text-xs font-light gap-6 border-b",
+            isScrolled ? 'border-gray-200' : 'border-white/20'
+        )}>
             <div className='flex items-center gap-2'><Thermometer size={14}/><span>21 °C</span></div>
             <span>6:22 PM</span>
             <div className='flex items-center gap-2'><RefreshCw size={14}/><span>360° VIEW</span></div>
@@ -49,11 +64,14 @@ export function Header() {
         <div className="flex h-24 items-center justify-between">
             <Link href="/" className="flex items-start gap-3">
             <div className="flex flex-col items-start">
-                <span className="font-headline text-5xl font-normal tracking-wider text-white">
+                <span className={cn(
+                    "font-headline text-5xl font-normal tracking-wider",
+                    isScrolled ? 'text-red-700' : 'text-white'
+                )}>
                     W15
                 </span>
-                <span className="text-xs tracking-[0.2em] -mt-1">HANTHANA ESTATE</span>
-                <span className="text-xs tracking-[0.3em] font-light">KANDY</span>
+                <span className={cn("text-xs tracking-[0.2em] -mt-1", isScrolled ? 'text-black' : 'text-white')}>HANTHANA ESTATE</span>
+                <span className={cn("text-xs tracking-[0.3em] font-light", isScrolled ? 'text-black' : 'text-white')}>KANDY</span>
             </div>
             </Link>
 
@@ -64,8 +82,11 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                    'relative text-white/80 transition-colors hover:text-white after:absolute after:bottom-[-4px] after:left-0 after:h-[1px] after:w-full after:scale-x-0 after:bg-primary after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100',
-                    pathname === link.href && 'text-white after:scale-x-100'
+                    'relative transition-colors after:absolute after:bottom-[-4px] after:left-0 after:h-[1px] after:w-full after:scale-x-0 after:bg-primary after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100',
+                    isScrolled 
+                        ? 'text-black/80 hover:text-black' 
+                        : 'text-white/80 hover:text-white',
+                    pathname === link.href && (isScrolled ? 'text-black after:scale-x-100' : 'text-white after:scale-x-100')
                 )}
                 >
                 {link.label}
@@ -74,7 +95,12 @@ export function Header() {
             </nav>
 
             <div className="flex items-center gap-4">
-            <Button variant="outline" className="hidden md:inline-flex rounded-none bg-transparent text-white border-white hover:bg-white hover:text-black font-semibold tracking-wider">
+            <Button variant={isScrolled ? 'default' : 'outline'} className={cn(
+                "hidden md:inline-flex rounded-none font-semibold tracking-wider",
+                isScrolled
+                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                    : 'bg-transparent text-white border-white hover:bg-white hover:text-black'
+            )}>
                 CHECK RATES
             </Button>
 
@@ -82,7 +108,7 @@ export function Header() {
             <div className="md:hidden">
                 <Sheet>
                 <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" aria-label="Open Menu" className="text-white hover:bg-transparent hover:text-white">
+                    <Button variant="ghost" size="icon" aria-label="Open Menu" className={cn("hover:bg-transparent", isScrolled ? 'text-black hover:text-black' : 'text-white hover:text-white')}>
                     <Menu className="h-8 w-8" />
                     </Button>
                 </SheetTrigger>
