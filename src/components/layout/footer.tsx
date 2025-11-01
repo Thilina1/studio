@@ -28,14 +28,14 @@ export function Footer() {
     <footer className="bg-background text-foreground">
       <div className="container mx-auto px-4 pt-16 pb-8">
         <div className="flex flex-col items-center text-center mb-12">
-            <h2 className="font-headline text-5xl text-primary">H</h2>
-            <p className="tracking-[0.2em] text-sm">HERITANCE</p>
-            <p className="tracking-[0.3em] text-xs font-light">KANDALAMA</p>
+            <h2 className="font-headline text-5xl text-primary">V</h2>
+            <p className="tracking-[0.2em] text-sm">VICTORIA</p>
+            <p className="tracking-[0.3em] text-xs font-light">Regent</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
           <div className="md:col-span-1">
-            <h3 className="font-semibold mb-4 after:block after:w-10 after:h-0.5 after:bg-primary after:mt-2">Heritance Kandalama</h3>
+            <h3 className="font-semibold mb-4 after:block after:w-10 after:h-0.5 after:bg-primary after:mt-2">Victoria Regent</h3>
             <div className="grid grid-cols-2 gap-4">
                 <ul className="space-y-2">
                 {footerNav.map((item) => (
@@ -63,11 +63,11 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 mt-0.5 text-primary" />
-                <span>Heritance Kandalama PO Box 11, Dambulla, Sri Lanka.</span>
+                <span>Victoria Regent PO Box 11, Kandy, Sri Lanka.</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-5 w-5 mt-0.5 text-primary" />
-                <a href="mailto:hkinfo@heritancehotels.com" className="hover:text-primary transition-colors">hkinfo@heritancehotels.com</a>
+                <a href="mailto:info_Victoria Regent@gmail.com" className="hover:text-primary transition-colors">hkinfo@heritancehotels.com</a>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="h-5 w-5 mt-0.5 text-primary" />
@@ -77,7 +77,7 @@ export function Footer() {
           </div>
           
           <div>
-            <h3 className="font-semibold mb-4 after:block after:w-10 after:h-0.5 after:bg-primary after:mt-2">Stay Connected with Kandalama</h3>
+            <h3 className="font-semibold mb-4 after:block after:w-10 after:h-0.5 after:bg-primary after:mt-2">Stay Connected with Victoria Regent</h3>
              <div className="relative">
               <Input type="email" placeholder="Enter your email" className="bg-transparent border-primary rounded-full pr-10" />
               <Button type="submit" size="icon" variant="ghost" className="absolute top-1/2 right-1 -translate-y-1/2 rounded-full h-8 w-8 hover:bg-primary/20">
@@ -110,7 +110,7 @@ export function Footer() {
             <Link href="#" className="hover:text-primary">Terms & Condition</Link>
             <Link href="#" className="hover:text-primary">Sitemap</Link>
           </div>
-          <p>&copy; {new Date().getFullYear()} Heritance Kandalama. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Victoria Regent. All rights reserved.</p>
         </div>
       </div>
     </footer>
