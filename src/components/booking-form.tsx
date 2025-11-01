@@ -14,7 +14,7 @@ import { Calendar as CalendarIcon, User } from 'lucide-react';
 export function BookingForm() {
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="bg-black/70 p-4">
+      <div className="bg-background/80 backdrop-blur-sm p-4">
         <div className="grid grid-cols-1 md:grid-cols-6 gap-0.5">
           <div className="bg-white p-3 col-span-1">
             <label className="text-xs text-gray-500 block">Nationality</label>

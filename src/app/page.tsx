@@ -28,10 +28,10 @@ export default function Home() {
         
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white z-10 w-full px-4">
             <div className="flex flex-col items-center justify-center">
-                <h1 className="font-headline text-6xl md:text-8xl tracking-wider font-normal text-primary-foreground/90">
-                    W15 HANTHANA ESTATE
+                <h1 className="font-headline text-6xl md:text-8xl tracking-wider font-normal text-white/90">
+                     Victoria Regent
                 </h1>
-                <p className="mt-2 text-xl md:text-2xl text-primary-foreground/80">
+                <p className="mt-2 text-xl md:text-2xl text-white/80">
                     Elegance amidst the hills
                 </p>
             </div>
@@ -60,17 +60,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div className="text-foreground">
             <h2 className="font-headline text-4xl text-primary mb-4">A Legacy of Luxury</h2>
             <p className="mb-4">
-              W15 Hanthana is a beautifully restored colonial bungalow, offering a unique blend of classic elegance and modern comfort. Set amidst the picturesque Hanthana mountain range, our estate provides a tranquil escape with breathtaking views and impeccable service.
+               Hanthana is a beautifully restored colonial bungalow, offering a unique blend of classic elegance and modern comfort. Set amidst the picturesque Hanthana mountain range, our estate provides a tranquil escape with breathtaking views and impeccable service.
             </p>
             <p className="mb-6">
-              Experience the rich history and natural beauty of Kandy, while indulging in the luxurious amenities and personalized care that define the W15 experience.
+              Experience the rich history and natural beauty of Kandy, while indulging in the luxurious amenities and personalized care that define the  experience.
             </p>
-            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
               Discover Our Story
             </Button>
           </div>
@@ -89,7 +89,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 bg-secondary/20">
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-4xl text-primary">Our Accommodations</h2>
@@ -99,7 +99,7 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {accommodationImages.map((image) => (
-              <div key={image.id} className="group overflow-hidden rounded-lg shadow-lg">
+              <div key={image.id} className="group overflow-hidden rounded-lg shadow-lg bg-card">
                 <div className="relative h-64">
                     <Image
                     src={image.imageUrl}
@@ -109,7 +109,7 @@ export default function Home() {
                     data-ai-hint={image.imageHint}
                     />
                 </div>
-                <div className="p-6 bg-card">
+                <div className="p-6">
                   <h3 className="font-headline text-2xl text-card-foreground">{image.description.split(' in a ')[0]}</h3>
                   <p className="text-muted-foreground mt-2">Spacious room with a king-sized bed, private balcony, and mountain views.</p>
                   <Button variant="link" className="p-0 mt-4 text-primary h-auto">

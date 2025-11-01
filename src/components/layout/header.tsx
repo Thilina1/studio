@@ -54,7 +54,7 @@ export function Header() {
 
     const fetchWeather = async () => {
         try {
-            const response = await fetch('https://wttr.in/Kandy?format=j1');
+            const response = await fetch('https://wttr.in/Digana?format=j1');
             if (!response.ok) {
               throw new Error('Weather data not available');
             }
@@ -82,13 +82,13 @@ export function Header() {
   return (
     <header className={cn(
       "w-full z-50 transition-all duration-300",
-      isScrolled ? 'fixed top-0 bg-white text-black shadow-md' : 'absolute top-0 bg-black/50 text-white'
+      isScrolled ? 'fixed top-0 bg-background/80 backdrop-blur-sm text-foreground shadow-md' : 'absolute top-0 bg-black/50 text-white'
     )}>
       <div className="container mx-auto px-4">
         {/* Top Bar */}
         <div className={cn(
             "flex justify-end items-center h-10 text-xs font-light gap-6 border-b transition-all duration-300",
-            isScrolled ? 'border-gray-200 hidden' : 'border-white/20'
+            isScrolled ? 'border-border/50' : 'border-white/20'
         )}>
             <div className='flex items-center gap-2'><Thermometer size={14}/><span>{weather} °C</span></div>
             <span>{time}</span>
@@ -100,13 +100,12 @@ export function Header() {
             <Link href="/" className="flex items-start gap-3">
             <div className="flex flex-col items-start">
                 <span className={cn(
-                    "font-headline text-5xl font-normal tracking-wider transition-colors",
-                    isScrolled ? 'text-red-700' : 'text-white'
+                    "font-headline text-5xl font-normal tracking-wider transition-colors text-primary",
                 )}>
-                    W15
+                    
                 </span>
-                <span className={cn("text-xs tracking-[0.2em] -mt-1 transition-colors", isScrolled ? 'text-black' : 'text-white')}>HANTHANA ESTATE</span>
-                <span className={cn("text-xs tracking-[0.3em] font-light transition-colors", isScrolled ? 'text-black' : 'text-white')}>KANDY</span>
+                <span className={cn("text-xs tracking-[0.2em] -mt-1 transition-colors", isScrolled ? 'text-foreground' : 'text-white')}>Victoria Regent</span>
+                <span className={cn("text-xs tracking-[0.3em] font-light transition-colors", isScrolled ? 'text-foreground' : 'text-white')}>KANDY</span>
             </div>
             </Link>
 
@@ -119,9 +118,9 @@ export function Header() {
                 className={cn(
                     'relative transition-colors after:absolute after:bottom-[-4px] after:left-0 after:h-[1px] after:w-full after:scale-x-0 after:bg-primary after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100',
                     isScrolled 
-                        ? 'text-black/80 hover:text-black' 
+                        ? 'text-foreground/80 hover:text-foreground' 
                         : 'text-white/80 hover:text-white',
-                    pathname === link.href && (isScrolled ? 'text-black after:scale-x-100' : 'text-white after:scale-x-100')
+                    pathname === link.href && (isScrolled ? 'text-foreground after:scale-x-100' : 'text-white after:scale-x-100')
                 )}
                 >
                 {link.label}
@@ -133,7 +132,7 @@ export function Header() {
             <Button variant={isScrolled ? 'default' : 'outline'} className={cn(
                 "hidden md:inline-flex rounded-none font-semibold tracking-wider",
                 isScrolled
-                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                    ? 'bg-primary text-white hover:bg-primary/90'
                     : 'bg-transparent text-white border-white hover:bg-white hover:text-black'
             )}>
                 CHECK RATES
@@ -143,7 +142,7 @@ export function Header() {
             <div className="md:hidden">
                 <Sheet>
                 <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" aria-label="Open Menu" className={cn("hover:bg-transparent", isScrolled ? 'text-black hover:text-black' : 'text-white hover:text-white')}>
+                    <Button variant="ghost" size="icon" aria-label="Open Menu" className={cn("hover:bg-transparent", isScrolled ? 'text-foreground hover:text-foreground' : 'text-white hover:text-white')}>
                     <Menu className="h-8 w-8" />
                     </Button>
                 </SheetTrigger>
@@ -162,7 +161,7 @@ export function Header() {
                             </Link>
                         </SheetClose>
                     ))}
-                    <Button variant="outline" className="rounded-none bg-transparent text-white border-white hover:bg-white hover:text-black font-semibold tracking-wider mt-4">
+                    <Button variant="default" className="rounded-none bg-primary text-white font-semibold tracking-wider mt-4">
                         CHECK RATES
                         </Button>
                     </nav>

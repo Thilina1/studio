@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/header';
+import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'W15 Hanthana Estate',
+  title: 'Victoria Regent',
   description: 'Elegance amidst the hills.',
 };
 
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body className="font-body bg-background text-foreground antialiased min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow">{children}</main>
+        <Footer />
         <Toaster />
       </body>
     </html>
