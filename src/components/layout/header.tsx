@@ -93,16 +93,17 @@ export function Header() {
         {/* Top Bar */}
         <div className={cn(
             "flex justify-end items-center h-10 text-xs font-light gap-3 md:gap-6 border-b transition-all duration-300",
-            isScrolled ? 'border-border/50 hidden' : 'border-white/20'
+            isScrolled ? 'border-border/50' : 'border-white/20'
         )}>
             <div className='flex items-center gap-2'><Thermometer size={14}/><span>{weather} °C</span></div>
-            <span>{time}</span>
+            <div className='hidden md:flex items-center gap-2'>{time}</div>
             <div className='hidden md:flex items-center gap-2'><MessengerIcon className="w-4 h-4" /><span>@Victora</span></div>
             <div className='flex items-center gap-2'><WhatsAppIcon className="w-4 h-4"/><span>+94 76 986 8072</span></div>
+            <div className='flex md:hidden items-center gap-2'>{time}</div>
         </div>
       
         <div className={cn("flex h-20 items-center justify-between transition-all duration-300")}>
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2 mt-[10px] md:mt-0">
               <div className="flex flex-col items-start">
                   <span className={cn("text-lg tracking-widest -mb-1", isScrolled ? 'text-foreground' : 'text-white')}>victoria Retreat</span>
                   <span className={cn("text-xs tracking-[0.3em] font-light", isScrolled ? 'text-foreground/80' : 'text-white/80')}>KANDY</span>
