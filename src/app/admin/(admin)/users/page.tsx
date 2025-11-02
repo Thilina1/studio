@@ -136,7 +136,7 @@ export default function AdminUsersPage() {
   };
 
   return (
-    <div>
+    <>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Admin Users</h1>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -265,6 +265,6 @@ export default function AdminUsersPage() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </>
   );
 }

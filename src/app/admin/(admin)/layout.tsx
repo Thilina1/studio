@@ -4,8 +4,17 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarContent, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { LogOut, Settings, PanelsTopLeft, BedDouble, Tag, Users } from 'lucide-react';
+import { LogOut, Settings, PanelsTopLeft, BedDouble, Tag, Users, UserCircle } from 'lucide-react';
 import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 
 export default function AdminLayout({
   children,
@@ -16,15 +25,24 @@ export default function AdminLayout({
   const router = useRouter();
 
   useEffect(() => {
-    if (!auth.currentUser) {
+    if (auth.isUserLoading) return;
+    if (!auth.user) {
       router.push('/admin/login');
     }
-  }, [auth.currentUser, router]);
+  }, [auth.user, auth.isUserLoading, router]);
 
   const handleLogout = () => {
     auth.signOut();
     router.push('/admin/login');
   };
+
+  if (auth.isUserLoading || !auth.user) {
+      return (
+        <div className="flex items-center justify-center min-h-screen bg-background">
+            <p>Loading...</p>
+        </div>
+      );
+  }
 
   return (
     <SidebarProvider>
@@ -96,22 +114,38 @@ export default function AdminLayout({
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton onClick={handleLogout} tooltip="Logout">
-                        <LogOut />
-                        <span>Logout</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
             </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset className="p-4 md:p-6">
-        <div className="container mx-auto">
-          <div className="flex justify-between items-center mb-6">
+      <SidebarInset>
+        <header className="flex h-14 items-center justify-between gap-4 border-b bg-background px-6">
             <SidebarTrigger className="md:hidden"/>
-          </div>
-          {children}
-        </div>
+            <div className="flex-1">
+                {/* You can add breadcrumbs or page titles here */}
+            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="overflow-hidden rounded-full"
+                >
+                  <UserCircle className="h-6 w-6" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>Settings</DropdownMenuItem>
+                <DropdownMenuItem>Support</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+        </header>
+        <main className="flex-1 p-6">
+            {children}
+        </main>
       </SidebarInset>
     </div>
     </SidebarProvider>
