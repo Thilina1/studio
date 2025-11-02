@@ -93,7 +93,7 @@ export function Header() {
         {/* Top Bar */}
         <div className={cn(
             "flex justify-end items-center h-10 text-xs font-light gap-3 md:gap-6 border-b transition-all duration-300",
-            isScrolled ? 'border-border/50' : 'border-white/20'
+            isScrolled ? 'border-border/50 hidden' : 'border-white/20'
         )}>
             <div className='flex items-center gap-2'><Thermometer size={14}/><span>{weather} °C</span></div>
             <div className='hidden md:flex items-center gap-2'>{time}</div>

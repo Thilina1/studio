@@ -39,7 +39,7 @@ export function BookingForm() {
     <div className="max-w-6xl mx-auto">
       <div className="bg-background/80 backdrop-blur-sm p-4">
         <div className="grid grid-cols-1 md:grid-cols-6 gap-0.5">
-          <div className="bg-white p-3 col-span-1">
+          <div className="bg-white p-3 md:col-span-1">
             <label className="text-xs text-gray-500 block">Nationality</label>
             <Select defaultValue="non-resident">
               <SelectTrigger className="border-0 p-0 h-auto text-base focus:ring-0 text-black">
@@ -52,7 +52,7 @@ export function BookingForm() {
             </Select>
           </div>
 
-          <div className="bg-white p-3 col-span-2 md:col-span-1 flex items-center justify-between gap-2">
+          <div className="bg-white p-3 md:col-span-1 flex items-center justify-between gap-2">
              <Popover>
               <PopoverTrigger asChild>
                 <button className="w-full flex items-center justify-between text-left">
@@ -75,7 +75,7 @@ export function BookingForm() {
             </Popover>
           </div>
 
-          <div className="bg-white p-3 col-span-2 md:col-span-1 flex items-center justify-between gap-2">
+          <div className="bg-white p-3 md:col-span-1 flex items-center justify-between gap-2">
              <Popover>
               <PopoverTrigger asChild>
                  <button className="w-full flex items-center justify-between text-left">
@@ -98,7 +98,7 @@ export function BookingForm() {
             </Popover>
           </div>
 
-          <div className="bg-white p-3 col-span-2 md:col-span-1 flex items-center justify-between gap-2">
+          <div className="bg-white p-3 md:col-span-1 flex items-center justify-between gap-2">
             <Popover open={isGuestsPopoverOpen} onOpenChange={setIsGuestsPopoverOpen}>
                 <PopoverTrigger asChild>
                     <button className="w-full flex items-center justify-between text-left">
@@ -141,10 +141,10 @@ export function BookingForm() {
                 </PopoverContent>
             </Popover>
           </div>
-          <div className="bg-black/50 p-3 col-span-1 flex items-center justify-center">
+          <div className="bg-black/50 p-3 md:col-span-1 flex items-center justify-center">
             <button className="text-white text-sm">I have a promotional code</button>
           </div>
-          <Button className="bg-primary text-primary-foreground rounded-none text-base font-semibold tracking-wider h-full col-span-1 hover:bg-primary/90">
+          <Button className="bg-primary text-primary-foreground rounded-none text-base font-semibold tracking-wider h-full md:col-span-1 hover:bg-primary/90">
             FIND ROOM
           </Button>
         </div>
