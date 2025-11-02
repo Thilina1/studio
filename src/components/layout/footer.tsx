@@ -1,8 +1,10 @@
+'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Facebook, Instagram, Youtube, Twitter, MapPin, Mail, Phone, ArrowRight } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 const footerNav = [
   { name: 'Home', href: '/' },
@@ -24,6 +26,11 @@ const footerNavRight = [
 ]
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname.startsWith('/admin')) {
+    return null;
+  }
+
   return (
     <footer className="bg-background text-foreground">
       <div className="container mx-auto px-4 pt-16 pb-8">
