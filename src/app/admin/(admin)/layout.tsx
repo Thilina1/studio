@@ -1,5 +1,5 @@
 'use client';
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarContent, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
@@ -22,21 +22,22 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const router = useRouter();
 
   useEffect(() => {
-    if (auth.isUserLoading) return;
-    if (!auth.user) {
+    if (isUserLoading) return;
+    if (!user) {
       router.push('/admin/login');
     }
-  }, [auth.user, auth.isUserLoading, router]);
+  }, [user, isUserLoading, router]);
 
   const handleLogout = () => {
     auth.signOut();
     router.push('/admin/login');
   };
 
-  if (auth.isUserLoading || !auth.user) {
+  if (isUserLoading || !user) {
       return (
         <div className="flex items-center justify-center min-h-screen bg-background">
             <p>Loading...</p>
