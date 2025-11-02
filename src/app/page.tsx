@@ -115,7 +115,7 @@ export default function Home() {
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <div className="flex items-center justify-center mb-4">
             <div className="flex-grow border-t border-gray-300"></div>
-            <span className="px-4 text-sm tracking-widest text-muted-foreground">TEA ESTATE BUNGALOW</span>
+            <span className="px-4 text-sm tracking-widest text-muted-foreground">VICTORIA RETREAT</span>
             <div className="flex-grow border-t border-gray-300"></div>
           </div>
           <h2 className="font-headline text-5xl text-foreground mb-6">Ayubowan to victoria Retreat </h2>
@@ -162,7 +162,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="text-left">
-              <p className="text-primary tracking-widest mb-2">HERITANCE KANDALAMA</p>
+              <p className="text-primary tracking-widest mb-2">VICTORIA RETREAT</p>
               <h2 className="font-headline text-4xl text-foreground mb-6">A Bawa Masterpiece in the Heart of the Cultural Triangle</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
                 Designed by renowned architect Geoffrey Bawa, Heritance Kandalama is set in 211 acres of protected forest, in Sri Lanka's cultural triangle, UNESCO Sigiriya as your backdrop. Completed in 1994, this iconic hotel blends modernist design principles with a deep reverence for local heritage and environmental sustainability. From immersive cultural experiences to destination weddings and authentic Sri Lankan dining Heritance Kandalama is your gateway to a world of tranquility and new discoveries.
