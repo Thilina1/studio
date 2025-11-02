@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -9,18 +10,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon, User, Plus, Minus } from 'lucide-react';
 import { format } from 'date-fns';
-import { DateRange } from 'react-day-picker';
 
 export function BookingForm() {
-    const [date, setDate] = useState<DateRange | undefined>({
-        from: new Date(2025, 10, 1),
-        to: new Date(2025, 10, 2),
-    });
+    const [checkInDate, setCheckInDate] = useState<Date | undefined>(new Date(2025, 10, 1));
+    const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(new Date(2025, 10, 2));
     const [guests, setGuests] = useState({ adults: 2, children: 0 });
     const [isGuestsPopoverOpen, setIsGuestsPopoverOpen] = useState(false);
 
@@ -37,9 +34,6 @@ export function BookingForm() {
         return prev;
     });
   };
-
-  const totalGuests = guests.adults + guests.children;
-
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -64,19 +58,18 @@ export function BookingForm() {
                 <button className="w-full flex items-center justify-between text-left">
                      <div>
                         <label className="text-xs text-gray-500 block">Check-in</label>
-                        <span className="text-base text-black">{date?.from ? format(date.from, 'dd/MM/yyyy') : 'Select date'}</span>
+                        <span className="text-base text-black">{checkInDate ? format(checkInDate, 'dd/MM/yyyy') : 'Select date'}</span>
                      </div>
                      <CalendarIcon className="h-6 w-6 text-gray-400" />
                 </button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
+                  mode="single"
+                  selected={checkInDate}
+                  onSelect={setCheckInDate}
                   initialFocus
-                  mode="range"
-                  defaultMonth={date?.from}
-                  selected={date}
-                  onSelect={setDate}
-                  numberOfMonths={2}
+                  disabled={{ before: new Date() }}
                 />
               </PopoverContent>
             </Popover>
@@ -88,19 +81,18 @@ export function BookingForm() {
                  <button className="w-full flex items-center justify-between text-left">
                      <div>
                         <label className="text-xs text-gray-500 block">Check-out</label>
-                        <span className="text-base text-black">{date?.to ? format(date.to, 'dd/MM/yyyy') : 'Select date'}</span>
+                        <span className="text-base text-black">{checkOutDate ? format(checkOutDate, 'dd/MM/yyyy') : 'Select date'}</span>
                      </div>
                      <CalendarIcon className="h-6 w-6 text-gray-400" />
                  </button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
+                  mode="single"
+                  selected={checkOutDate}
+                  onSelect={setCheckOutDate}
                   initialFocus
-                  mode="range"
-                  defaultMonth={date?.from}
-                  selected={date}
-                  onSelect={setDate}
-                  numberOfMonths={2}
+                  disabled={{ before: checkInDate || new Date() }}
                 />
               </PopoverContent>
             </Popover>
@@ -125,6 +117,7 @@ export function BookingForm() {
                                 <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => handleGuestChange('adults', 'decrement')}>
                                     <Minus className="h-4 w-4" />
                                 </Button>
+
                                 <span className="w-6 text-center">{guests.adults}</span>
                                 <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => handleGuestChange('adults', 'increment')}>
                                     <Plus className="h-4 w-4" />
