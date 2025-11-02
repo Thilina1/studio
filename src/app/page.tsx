@@ -4,8 +4,9 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight } from 'lucide-react';
+import { Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight, MapPin } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import Link from 'next/link';
 
 
 const accommodationDetails = [
@@ -126,6 +127,14 @@ export default function Home() {
             <p>
               Allow the hills to set the rhythm of your stay, and discover a residence where every corner tells a story of gracious living. Plan your escape and experience heritage, hospitality and highland splendour in one unforgettable stay.
             </p>
+          </div>
+           <div className="mt-8">
+            <Link href="https://www.google.com/maps/search/?api=1&query=Kandy" target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" className="rounded-none border-primary text-primary hover:bg-primary hover:text-white">
+                <MapPin className="mr-2 h-4 w-4" />
+                Location on Map
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -397,6 +406,8 @@ export default function Home() {
 
     </div>
   );
+
+    
 
     
 
