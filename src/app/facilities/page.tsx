@@ -37,7 +37,7 @@ export default function FacilitiesPage() {
             fill
             className="object-cover"
             priority
-            data-ai-hint={heroimage.imageHint}
+            data-ai-hint={heroImage.imageHint}
           />
         )}
         <div className="absolute inset-0 bg-black/40" />
