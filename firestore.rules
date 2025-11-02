@@ -1,0 +1,110 @@
+/**
+ * @fileoverview Firestore Security Rules for a hotel booking application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a role-based access control model, with administrative privileges granted based on presence in the 'roles_admin' collection.
+ * Data access is generally open for reads, with restricted write access based on administrative roles.
+ *
+ * Data Structure:
+ * - /roles_admin/{adminUserId}: Stores admin user profiles. Presence grants admin privileges.
+ * - /rooms/{roomId}: Stores hotel room information. Only admins can modify.
+ * - /reservations/{reservationId}: Stores reservation details.
+ * - /promotion_codes/{promotionCodeId}: Stores promotion codes. Only admins can modify.
+ * - /guests/{guestId}: Stores guest information.
+ *
+ * Key Security Decisions:
+ * - Admin privileges are determined by the existence of a document in `/roles_admin` with the user's UID as the document ID.
+ * - Guests can read all reservation data.
+ * - Only admins can create, update, or delete rooms and promotion codes.
+ * - The data shape is not strictly enforced to allow rapid prototyping.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Checks if the current user is signed in.
+     * @return {boolean} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the current user is an admin.
+     * @return {boolean} True if the user is an admin, false otherwise.
+     */
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * @description
+     * @path /roles_admin/{adminUserId}
+     * @allow (create) User with matching UID creates their admin profile. request.auth.uid == adminUserId
+     * @deny (create) User tries to create an admin profile with a mismatched UID. request.auth.uid != adminUserId
+     * @principle Enforces self-creation for admin profiles.
+     */
+    match /roles_admin/{adminUserId} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if isSignedIn() && request.auth.uid == adminUserId;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages hotel room information.
+     * @path /rooms/{roomId}
+     * @allow (get, list) Anyone can read room details.
+     * @allow (create, update, delete) Only admins can modify room data.
+     * @deny (create, update, delete) Non-admins cannot modify room data.
+     * @principle Restricts write access to admins.
+     */
+    match /rooms/{roomId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Manages reservation information.
+     * @path /reservations/{reservationId}
+     * @allow (get, list) Anyone can read reservation details.
+     * @deny (create, update, delete)  No one can write
+     * @principle Allow all reads, deny all writes
+     */
+    match /reservations/{reservationId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages promotion codes.
+     * @path /promotion_codes/{promotionCodeId}
+     * @allow (get, list) Anyone can read promotion codes.
+     * @allow (create, update, delete) Only admins can modify promotion codes.
+     * @deny (create, update, delete) Non-admins cannot modify promotion codes.
+     * @principle Restricts write access to admins.
+     */
+    match /promotion_codes/{promotionCodeId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Manages guest information.
+     * @path /guests/{guestId}
+     * @allow (get, list) Anyone can read guest details.
+     * @deny (create, update, delete) No one can write guest data
+     * @principle Allow all reads, deny all writes.
+     */
+    match /guests/{guestId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

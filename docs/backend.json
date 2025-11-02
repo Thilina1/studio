@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "Reservation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Reservation",
+      "type": "object",
+      "description": "Represents a hotel reservation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the reservation."
+        },
+        "guestId": {
+          "type": "string",
+          "description": "Reference to Guest. (Relationship: Guest 1:N Reservation)"
+        },
+        "roomId": {
+          "type": "string",
+          "description": "Reference to Room. (Relationship: Room 1:N Reservation)"
+        },
+        "checkInDate": {
+          "type": "string",
+          "description": "Date and time of check-in.",
+          "format": "date-time"
+        },
+        "checkOutDate": {
+          "type": "string",
+          "description": "Date and time of check-out.",
+          "format": "date-time"
+        },
+        "numberOfGuests": {
+          "type": "number",
+          "description": "Number of guests for the reservation."
+        },
+        "totalCost": {
+          "type": "number",
+          "description": "Total cost of the reservation."
+        },
+        "bookingDate": {
+          "type": "string",
+          "description": "Date the booking was made.",
+          "format": "date-time"
+        },
+        "specialRequests": {
+          "type": "string",
+          "description": "Any special requests made by the guest."
+        },
+        "promotionCodeId": {
+          "type": "string",
+          "description": "Reference to PromotionCode. (Relationship: PromotionCode 1:N Reservation)"
+        }
+      },
+      "required": [
+        "id",
+        "guestId",
+        "roomId",
+        "checkInDate",
+        "checkOutDate",
+        "numberOfGuests",
+        "totalCost"
+      ]
+    },
+    "Room": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Room",
+      "type": "object",
+      "description": "Represents a hotel room.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the room."
+        },
+        "roomNumber": {
+          "type": "string",
+          "description": "Room number."
+        },
+        "roomType": {
+          "type": "string",
+          "description": "Type of room (e.g., Single, Double, Suite)."
+        },
+        "pricePerNight": {
+          "type": "number",
+          "description": "Price per night for the room."
+        },
+        "amenities": {
+          "type": "string",
+          "description": "Description of the amenities available in the room."
+        },
+        "maxOccupancy": {
+          "type": "number",
+          "description": "Maximum number of guests allowed in the room."
+        }
+      },
+      "required": [
+        "id",
+        "roomNumber",
+        "roomType",
+        "pricePerNight"
+      ]
+    },
+    "AdminUser": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AdminUser",
+      "type": "object",
+      "description": "Represents an administrator user for managing the system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the administrator user."
+        },
+        "username": {
+          "type": "string",
+          "description": "Username for the administrator user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the administrator user.",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the administrator user (e.g., SuperAdmin, Manager)."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "role"
+      ]
+    },
+    "PromotionCode": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PromotionCode",
+      "type": "object",
+      "description": "Represents a promotional code that can be applied to reservations.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the promotion code."
+        },
+        "code": {
+          "type": "string",
+          "description": "The actual promotion code."
+        },
+        "discountPercentage": {
+          "type": "number",
+          "description": "Discount percentage applied by the code."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date for the promotion code's validity.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date for the promotion code's validity.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the promotion code."
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "discountPercentage",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "Guest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Guest",
+      "type": "object",
+      "description": "Represents a guest staying at the hotel.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the guest."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the guest."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the guest."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the guest.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone number of the guest."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/roles_admin/{adminUserId}",
+        "definition": {
+          "entityName": "AdminUser",
+          "schema": {
+            "$ref": "#/backend/entities/AdminUser"
+          },
+          "description": "Collection to store admin users. Existence of a document with the user's UID grants admin privileges.",
+          "params": [
+            {
+              "name": "adminUserId",
+              "description": "The unique identifier of the admin user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/rooms/{roomId}",
+        "definition": {
+          "entityName": "Room",
+          "schema": {
+            "$ref": "#/backend/entities/Room"
+          },
+          "description": "Collection to store room information.",
+          "params": [
+            {
+              "name": "roomId",
+              "description": "The unique identifier of the room."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/reservations/{reservationId}",
+        "definition": {
+          "entityName": "Reservation",
+          "schema": {
+            "$ref": "#/backend/entities/Reservation"
+          },
+          "description": "Collection to store reservation information.",
+          "params": [
+            {
+              "name": "reservationId",
+              "description": "The unique identifier of the reservation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/promotion_codes/{promotionCodeId}",
+        "definition": {
+          "entityName": "PromotionCode",
+          "schema": {
+            "$ref": "#/backend/entities/PromotionCode"
+          },
+          "description": "Collection to store promotion codes.",
+          "params": [
+            {
+              "name": "promotionCodeId",
+              "description": "The unique identifier of the promotion code."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/guests/{guestId}",
+        "definition": {
+          "entityName": "Guest",
+          "schema": {
+            "$ref": "#/backend/entities/Guest"
+          },
+          "description": "Collection to store guest information.",
+          "params": [
+            {
+              "name": "guestId",
+              "description": "The unique identifier of the guest."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure is designed to manage hotel bookings and related data, prioritizing security, scalability, and ease of debugging. It leverages denormalization for authorization independence and structural segregation for simplified security rules.\n\n**Authorization Independence (CRITICAL):** The design avoids hierarchical authorization dependencies (`get()`). All authorization data is denormalized into the documents, eliminating the need to fetch parent data for access control. This is particularly important for maintaining atomicity in transactions and batches.\n\n**Admin Users:** Admin users are stored in a separate `roles_admin` collection. The presence of a document with the user's UID in this collection grants admin privileges. This approach is simple and efficient.\n\n**Rooms and Reservations:** Rooms are stored in a root-level collection `/rooms`. Reservations are stored in a root-level collection `/reservations`. The Reservation document contains the `guestId`, and `roomId` which can be used to query the data.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure `list` operations. Admin users have read access to all documents. This access is controlled by checking for the existence of a document in the `/roles_admin` collection. Guests can access their own reservations by quering the `reservations` collection with their own `guestId`.\n\n**Invariants:** The structure supports the integrity of ownership, timestamps, and denormalized data. Security rules enforce that only admins can create or modify rooms and promotion codes."
+  }
+}
