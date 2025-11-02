@@ -83,7 +83,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-screen min-h-[700px] w-full">
+      <section className="relative h-screen min-h-[700px] w-full flex flex-col justify-center">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -95,38 +95,37 @@ export default function Home() {
           />
         )}
         <div className="absolute inset-0 bg-black/40" />
-        
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white z-10 w-full px-4 flex items-center justify-center">
-            <div className="flex flex-col items-center justify-center">
-                <h1 className="font-headline text-5xl md:text-8xl tracking-wider font-normal text-white/90">
-                     victoria Retreat 
-                </h1>
-                <p className="mt-2 text-lg md:text-2xl text-white/80">
-                    Elegance amidst the hills
-                </p>
 
-                <div className="mt-8 flex flex-wrap justify-center items-center gap-4 md:gap-8">
-                    <div className="flex items-center gap-2">
-                        <Utensils className="h-6 w-6 text-white" />
-                        <span className="text-white font-light text-sm">Fine Dining</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <BedDouble className="h-6 w-6 text-white" />
-                        <span className="text-white font-light text-sm">Luxury Rooms</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Plane className="h-6 w-6 text-white" />
-                        <span className="text-white font-light text-sm">Airport Transfers</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <MountainSnow className="h-6 w-6 text-white" />
-                        <span className="text-white font-light text-sm">Excursions</span>
-                    </div>
-                </div>
-            </div>
+        <div className="relative z-10 flex flex-col flex-grow justify-center items-center text-center text-white px-4 pt-24 md:pt-0">
+          <div className="flex flex-col items-center justify-center">
+              <h1 className="font-headline text-5xl md:text-8xl tracking-wider font-normal text-white/90">
+                   victoria Retreat 
+              </h1>
+              <p className="mt-2 text-lg md:text-2xl text-white/80">
+                  Elegance amidst the hills
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center items-center gap-4 md:gap-8">
+                  <div className="flex items-center gap-2">
+                      <Utensils className="h-6 w-6 text-white" />
+                      <span className="text-white font-light text-sm">Fine Dining</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <BedDouble className="h-6 w-6 text-white" />
+                      <span className="text-white font-light text-sm">Luxury Rooms</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <Plane className="h-6 w-6 text-white" />
+                      <span className="text-white font-light text-sm">Airport Transfers</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <MountainSnow className="h-6 w-6 text-white" />
+                      <span className="text-white font-light text-sm">Excursions</span>
+                  </div>
+              </div>
+          </div>
         </div>
-        
-        <div className="absolute bottom-0 left-0 right-0 z-20 p-4 md:px-4">
+
+        <div className="relative z-20 p-4 md:px-4 mt-auto w-full">
             <BookingForm />
         </div>
       </section>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -94,8 +95,8 @@ export function Header() {
             "flex justify-end items-center h-10 text-xs font-light gap-3 md:gap-6 border-b transition-all duration-300",
             isScrolled ? 'border-border/50 hidden' : 'border-white/20'
         )}>
-            <div className='hidden md:flex items-center gap-2'><Thermometer size={14}/><span>{weather} °C</span></div>
-            <span className="hidden md:inline">{time}</span>
+            <div className='flex items-center gap-2'><Thermometer size={14}/><span>{weather} °C</span></div>
+            <span>{time}</span>
             <div className='hidden md:flex items-center gap-2'><MessengerIcon className="w-4 h-4" /><span>@Victora</span></div>
             <div className='flex items-center gap-2'><WhatsAppIcon className="w-4 h-4"/><span>+94 76 986 8072</span></div>
         </div>
