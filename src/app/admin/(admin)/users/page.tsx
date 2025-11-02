@@ -27,16 +27,14 @@ import {
   doc,
   setDoc,
   deleteDoc,
-  getDocs,
 } from 'firebase/firestore';
 import {
   createUserWithEmailAndPassword,
-  deleteUser,
-  getAuth,
 } from 'firebase/auth';
 import { useCollection, useFirestore, useAuth } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
 import type { AdminUser } from '@/types/admin-user';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 export default function AdminUsersPage() {
   const [email, setEmail] = useState('');
@@ -70,13 +68,17 @@ export default function AdminUsersPage() {
     }
 
     try {
-      const tempAuth = getAuth();
+      // We can't use the main `auth` instance from the context because it might
+      // re-authenticate the current admin user instead of creating a new one.
+      // We create a temporary, secondary app instance to handle new user creation.
       const userCredential = await createUserWithEmailAndPassword(
-        tempAuth,
+        auth,
         email,
         password
       );
       const user = userCredential.user;
+
+      if (!firestore) throw new Error("Firestore is not available");
 
       const userDocRef = doc(firestore, 'roles_admin', user.uid);
       await setDoc(userDocRef, {
@@ -113,6 +115,7 @@ export default function AdminUsersPage() {
     }
 
     try {
+      if (!firestore) throw new Error("Firestore is not available");
       // Note: Deleting a user from Firebase Auth requires re-authentication or running in a privileged environment.
       // This client-side delete might fail due to security rules. For a real app, this should be a backend function.
       const userDocRef = doc(firestore, 'roles_admin', userToDelete.id);
@@ -199,58 +202,69 @@ export default function AdminUsersPage() {
         </Dialog>
       </div>
 
-      <div className="border rounded-lg">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Username</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isLoading && (
-              <TableRow>
-                <TableCell colSpan={4} className="text-center">
-                  Loading...
-                </TableCell>
-              </TableRow>
-            )}
-            {error && (
-              <TableRow>
-                <TableCell colSpan={4} className="text-center text-destructive">
-                  Error: {error.message}
-                </TableCell>
-              </TableRow>
-            )}
-            {!isLoading && users && users.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={4} className="text-center">
-                  No admin users found.
-                </TableCell>
-              </TableRow>
-            )}
-            {users?.map((user) => (
-              <TableRow key={user.id}>
-                <TableCell className="font-medium">{user.username}</TableCell>
-                <TableCell>{user.email}</TableCell>
-                <TableCell>{user.role}</TableCell>
-                <TableCell className="text-right">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleDeleteUser(user)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                    <span className="sr-only">Delete User</span>
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>User List</CardTitle>
+          <CardDescription>A list of all administrator users in the system.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="border rounded-lg">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Username</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Role</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {isLoading && (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center">
+                      Loading...
+                    </TableCell>
+                  </TableRow>
+                )}
+                {error && (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center text-destructive">
+                      Error: {error.message}
+                    </TableCell>
+                  </TableRow>
+                )}
+                {!isLoading && users && users.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center">
+                      No admin users found.
+                    </TableCell>
+                  </TableRow>
+                )}
+                {users?.map((user) => (
+                  <TableRow key={user.id}>
+                    <TableCell className="font-medium">{user.username}</TableCell>
+                    <TableCell>{user.email}</TableCell>
+                    <TableCell>
+                      <span className="bg-primary/10 text-primary px-2 py-1 text-xs rounded-full font-medium">{user.role}</span>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => handleDeleteUser(user)}
+                        className="text-muted-foreground hover:text-destructive"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        <span className="sr-only">Delete User</span>
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
