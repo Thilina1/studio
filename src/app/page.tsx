@@ -114,10 +114,6 @@ export default function Home() {
                       <span className="text-white font-light text-sm">Luxury Rooms</span>
                   </div>
                   <div className="flex items-center gap-2">
-                      <Plane className="h-6 w-6 text-white" />
-                      <span className="text-white font-light text-sm">Airport Transfers</span>
-                  </div>
-                  <div className="flex items-center gap-2">
                       <MountainSnow className="h-6 w-6 text-white" />
                       <span className="text-white font-light text-sm">Excursions</span>
                   </div>
