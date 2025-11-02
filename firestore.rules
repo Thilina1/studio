@@ -46,11 +46,10 @@ service cloud.firestore {
      * @principle Enforces self-creation for admin profiles.
      */
     match /roles_admin/{adminUserId} {
-      allow get: if false;
-      allow list: if false;
+      allow get, list: if isAdmin();
       allow create: if isSignedIn() && request.auth.uid == adminUserId;
       allow update: if false;
-      allow delete: if false;
+      allow delete: if isAdmin();
     }
 
     /**
