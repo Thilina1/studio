@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight, MapPin } from 'lucide-react';
+import { Utensils, BedDouble, Plane, MountainSnow, Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight, MapPin } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Link from 'next/link';
 
@@ -104,6 +104,25 @@ export default function Home() {
                 <p className="mt-2 text-lg md:text-2xl text-white/80">
                     Elegance amidst the hills
                 </p>
+
+                <div className="mt-8 flex flex-wrap justify-center items-center gap-4 md:gap-8">
+                    <div className="flex items-center gap-2">
+                        <Utensils className="h-6 w-6 text-white" />
+                        <span className="text-white font-light text-sm">Fine Dining</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <BedDouble className="h-6 w-6 text-white" />
+                        <span className="text-white font-light text-sm">Luxury Rooms</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Plane className="h-6 w-6 text-white" />
+                        <span className="text-white font-light text-sm">Airport Transfers</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <MountainSnow className="h-6 w-6 text-white" />
+                        <span className="text-white font-light text-sm">Excursions</span>
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -406,6 +425,8 @@ export default function Home() {
 
     </div>
   );
+
+    
 
     
 
