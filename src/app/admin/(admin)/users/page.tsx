@@ -136,8 +136,8 @@ export default function AdminUsersPage() {
   };
 
   return (
-    <>
-      <div className="flex justify-between items-center mb-6">
+    <div className="flex flex-col gap-6">
+      <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold">Admin Users</h1>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -145,7 +145,7 @@ export default function AdminUsersPage() {
               <PlusCircle className="mr-2 h-4 w-4" /> Add New User
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-md">
             <form onSubmit={handleAddUser}>
               <DialogHeader>
                 <DialogTitle>Add New Admin User</DialogTitle>
@@ -265,6 +265,6 @@ export default function AdminUsersPage() {
           </div>
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 }

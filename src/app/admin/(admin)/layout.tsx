@@ -118,7 +118,7 @@ export default function AdminLayout({
               </SidebarMenu>
           </SidebarFooter>
         </Sidebar>
-        <div className="flex-1 flex flex-col">
+        <div className="flex flex-col flex-1 w-full">
           <header className="flex h-14 items-center justify-between gap-4 border-b bg-background px-6 shrink-0">
               <SidebarTrigger className="md:hidden"/>
               <div className="flex-1">
