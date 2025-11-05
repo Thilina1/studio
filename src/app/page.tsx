@@ -97,8 +97,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/40" />
 
         <div className="relative z-10 flex flex-col flex-grow justify-center items-center text-center text-white px-4">
-          <div className="flex flex-col items-center justify-center mt-20 md:mt-0">
-              <h1 className="font-headline text-5xl md:text-8xl tracking-wider font-normal text-white/90">
+          <div className="flex flex-col items-center justify-center md:mt-0">
+              <h1 className="font-headline text-5xl md:text-8xl tracking-wider font-normal text-white/90 mt-32 md:mt-0">
                    victoria Retreat 
               </h1>
               <p className="mt-2 text-lg md:text-2xl text-white/80">
@@ -121,7 +121,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative z-20 p-4 md:px-4 mt-auto mb-8 w-full">
+        <div className="relative z-20 p-4 md:px-4 mt-auto w-full">
             <BookingForm />
         </div>
       </section>
@@ -424,9 +424,3 @@ export default function Home() {
     
 
 }
-
-    
-
-    
-
-    
