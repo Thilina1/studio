@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import * as RechartsPrimitive from "recharts"
+// import * as RechartsPrimitive from "recharts"
 
 import { cn } from "@/lib/utils"
 
@@ -38,9 +38,10 @@ const ChartContainer = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> & {
     config: ChartConfig
-    children: React.ComponentProps<
-      typeof RechartsPrimitive.ResponsiveContainer
-    >["children"]
+    children: React.ReactNode
+    // children: React.ComponentProps<
+    //   typeof RechartsPrimitive.ResponsiveContainer
+    // >["children"]
   }
 >(({ id, className, children, config, ...props }, ref) => {
   const uniqueId = React.useId()
@@ -58,9 +59,9 @@ const ChartContainer = React.forwardRef<
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>
+        {/* <RechartsPrimitive.ResponsiveContainer> */}
           {children}
-        </RechartsPrimitive.ResponsiveContainer>
+        {/* </RechartsPrimitive.ResponsiveContainer> */}
       </div>
     </ChartContext.Provider>
   )
@@ -100,17 +101,24 @@ ${colorConfig
   )
 }
 
-const ChartTooltip = RechartsPrimitive.Tooltip
+// const ChartTooltip = RechartsPrimitive.Tooltip
+const ChartTooltip = ({...props}: any) => <div {...props} />
+
 
 const ChartTooltipContent = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
+  // React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
     React.ComponentProps<"div"> & {
       hideLabel?: boolean
       hideIndicator?: boolean
       indicator?: "line" | "dot" | "dashed"
       nameKey?: string
       labelKey?: string
+      active?: boolean
+      payload?: any[]
+      label?: string
+      labelFormatter?: any
+      formatter?: any
     }
 >(
   (
@@ -256,14 +264,18 @@ const ChartTooltipContent = React.forwardRef<
 )
 ChartTooltipContent.displayName = "ChartTooltip"
 
-const ChartLegend = RechartsPrimitive.Legend
+// const ChartLegend = RechartsPrimitive.Legend
+const ChartLegend = ({...props}: any) => <div {...props} />
+
 
 const ChartLegendContent = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div"> &
-    Pick<RechartsPrimitive.LegendProps, "payload" | "verticalAlign"> & {
+  React.ComponentProps<"div"> & {
+    // Pick<RechartsPrimitive.LegendProps, "payload" | "verticalAlign"> & {
       hideIcon?: boolean
       nameKey?: string
+      payload?: any[]
+      verticalAlign?: "top" | "bottom" | "middle"
     }
 >(
   (
