@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Utensils, BedDouble, Plane, MountainSnow, Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight, MapPin } from 'lucide-react';
+import { Utensils, BedDouble, MountainSnow, Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight, MapPin } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Link from 'next/link';
 
@@ -97,7 +97,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/40" />
 
         <div className="relative z-10 flex flex-col flex-grow justify-center items-center text-center text-white px-4">
-          <div className="flex flex-col items-center justify-center mt-40 md:mt-0">
+          <div className="flex flex-col items-center justify-center mt-56 md:mt-0">
               <h1 className="font-headline text-5xl md:text-8xl tracking-wider font-normal text-white/90">
                    victoria Retreat 
               </h1>
@@ -430,4 +430,3 @@ export default function Home() {
     
 
     
-
