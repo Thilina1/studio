@@ -1,38 +1,23 @@
-
 'use client';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 import { Bed, Building2 } from 'lucide-react';
-
-const accommodationDetails = [
-    {
-      id: "accommodation-1",
-      title: "Luxury Panoramic",
-      description: "Perched in the Dambulla Wing, Luxury Panoramic Rooms showcase breathtaking views of Kandalama Lake, Dambulla Rock, and lush jungles.",
-      rooms: "03 Rooms",
-      view: "Lake View"
-    },
-    {
-      id: "accommodation-2",
-      title: "Luxury",
-      description: "Located in the Sigiriya Wing, our Luxury Rooms blend teak wood interiors and contemporary comforts with views of lush jungles, the Kandalama Lake and iconic Sigiriya Rock.",
-      rooms: "30 Rooms",
-      view: "Garden View"
-    },
-    {
-      id: "accommodation-3",
-      title: "Royal Suite",
-      description: "Expansive panoramic views of the lake, jungle and Sigiriya Rock, elegant living spaces and opulent bathrooms featuring 12-jet Jacuzzis.",
-      rooms: "01 Room",
-      view: "Lake And Mountain View"
-    }
-];
+import { useCollection, useFirestore } from '@/firebase';
+import { useMemoFirebase } from '@/firebase/provider';
+import { collection } from 'firebase/firestore';
+import type { Room } from '@/types/room';
 
 export default function AccommodationsPage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
-  const accommodationImages = PlaceHolderImages.filter(p => p.id.startsWith('accommodation-'));
+  const firestore = useFirestore();
+
+  const roomsCollectionRef = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'rooms') : null),
+    [firestore]
+  );
+  const { data: rooms, isLoading } = useCollection<Room>(roomsCollectionRef);
 
   return (
     <div className="flex flex-col">
@@ -86,19 +71,17 @@ export default function AccommodationsPage() {
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-1 gap-12">
-            {accommodationDetails.map((accommodation) => {
-              const image = accommodationImages.find(img => img.id === accommodation.id);
-              return (
+            {isLoading && <p className="text-center">Loading accommodations...</p>}
+            {rooms?.map((accommodation) => (
                 <div key={accommodation.id} className="bg-background overflow-hidden">
                   <div className="grid md:grid-cols-2 items-center">
                     <div className="relative h-80 md:h-full min-h-[300px]">
-                      {image && (
+                      {accommodation.imageUrl && (
                         <Image
-                          src={image.imageUrl}
+                          src={accommodation.imageUrl}
                           alt={accommodation.title}
                           fill
                           className="object-cover"
-                          data-ai-hint={image.imageHint}
                         />
                       )}
                     </div>
@@ -111,9 +94,13 @@ export default function AccommodationsPage() {
                         {accommodation.description}
                       </p>
                       <div className="flex items-center justify-center gap-4 text-sm text-foreground my-8">
-                        <span>{accommodation.rooms}</span>
+                        <span>{accommodation.roomCount} Rooms</span>
                         <div className="w-px h-4 bg-border"></div>
                         <span>{accommodation.view}</span>
+                      </div>
+                       <div className="mb-8">
+                        <span className="font-bold text-lg text-primary">${accommodation.pricePerNight}</span>
+                        <span className="text-sm text-muted-foreground"> / night</span>
                       </div>
                       <div className="flex gap-2 justify-center">
                         <Button variant="link" className="text-foreground font-semibold tracking-wider hover:text-primary">
@@ -126,8 +113,7 @@ export default function AccommodationsPage() {
                     </div>
                   </div>
                 </div>
-              );
-            })}
+              ))}
           </div>
         </div>
       </section>

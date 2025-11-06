@@ -70,32 +70,39 @@
           "type": "string",
           "description": "Unique identifier for the room."
         },
-        "roomNumber": {
-          "type": "string",
-          "description": "Room number."
+        "title": {
+            "type": "string",
+            "description": "The title or name of the room type."
         },
-        "roomType": {
-          "type": "string",
-          "description": "Type of room (e.g., Single, Double, Suite)."
+        "description": {
+            "type": "string",
+            "description": "A detailed description of the room."
+        },
+        "roomCount": {
+            "type": "number",
+            "description": "The number of available rooms of this type."
+        },
+        "view": {
+            "type": "string",
+            "description": "The view from the room (e.g., Lake View, Garden View)."
         },
         "pricePerNight": {
           "type": "number",
           "description": "Price per night for the room."
         },
-        "amenities": {
-          "type": "string",
-          "description": "Description of the amenities available in the room."
-        },
-        "maxOccupancy": {
-          "type": "number",
-          "description": "Maximum number of guests allowed in the room."
+        "imageUrl": {
+            "type": "string",
+            "description": "URL of an image of the room."
         }
       },
       "required": [
         "id",
-        "roomNumber",
-        "roomType",
-        "pricePerNight"
+        "title",
+        "description",
+        "roomCount",
+        "view",
+        "pricePerNight",
+        "imageUrl"
       ]
     },
     "AdminUser": {
