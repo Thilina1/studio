@@ -1,5 +1,35 @@
 {
   "entities": {
+    "Experience": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Experience",
+      "type": "object",
+      "description": "Represents an experience or activity offered by the hotel.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the experience."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the experience."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the experience."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of an image representing the experience."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "imageUrl"
+      ]
+    },
     "Reservation": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Reservation",
@@ -71,28 +101,28 @@
           "description": "Unique identifier for the room."
         },
         "title": {
-            "type": "string",
-            "description": "The title or name of the room type."
+          "type": "string",
+          "description": "The title or name of the room type."
         },
         "description": {
-            "type": "string",
-            "description": "A detailed description of the room."
+          "type": "string",
+          "description": "A detailed description of the room."
         },
         "roomCount": {
-            "type": "number",
-            "description": "The number of available rooms of this type."
+          "type": "number",
+          "description": "The number of available rooms of this type."
         },
         "view": {
-            "type": "string",
-            "description": "The view from the room (e.g., Lake View, Garden View)."
+          "type": "string",
+          "description": "The view from the room (e.g., Lake View, Garden View)."
         },
         "pricePerNight": {
           "type": "number",
           "description": "Price per night for the room."
         },
         "imageUrl": {
-            "type": "string",
-            "description": "URL of an image of the room."
+          "type": "string",
+          "description": "URL of an image of the room."
         }
       },
       "required": [
@@ -300,8 +330,25 @@
             }
           ]
         }
+      },
+      {
+        "path": "/experiences/{experienceId}",
+        "definition": {
+          "entityName": "Experience",
+          "schema": {
+            "$ref": "#/backend/entities/Experience"
+          },
+          "description": "Collection to store hotel experiences and activities.",
+          "params": [
+            {
+              "name": "experienceId",
+              "description": "The unique identifier of the experience."
+            }
+          ]
+        }
       }
     ],
     "reasoning": "This Firestore structure is designed to manage hotel bookings and related data, prioritizing security, scalability, and ease of debugging. It leverages denormalization for authorization independence and structural segregation for simplified security rules.\n\n**Authorization Independence (CRITICAL):** The design avoids hierarchical authorization dependencies (`get()`). All authorization data is denormalized into the documents, eliminating the need to fetch parent data for access control. This is particularly important for maintaining atomicity in transactions and batches.\n\n**Admin Users:** Admin users are stored in a separate `roles_admin` collection. The presence of a document with the user's UID in this collection grants admin privileges. This approach is simple and efficient.\n\n**Rooms and Reservations:** Rooms are stored in a root-level collection `/rooms`. Reservations are stored in a root-level collection `/reservations`. The Reservation document contains the `guestId`, and `roomId` which can be used to query the data.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure `list` operations. Admin users have read access to all documents. This access is controlled by checking for the existence of a document in the `/roles_admin` collection. Guests can access their own reservations by quering the `reservations` collection with their own `guestId`.\n\n**Invariants:** The structure supports the integrity of ownership, timestamps, and denormalized data. Security rules enforce that only admins can create or modify rooms and promotion codes."
   }
 }
+    

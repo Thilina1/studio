@@ -1,32 +1,25 @@
-
 'use client';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 import { RefreshCw } from 'lucide-react';
+import { useCollection, useFirestore } from '@/firebase';
+import { useMemoFirebase } from '@/firebase/provider';
+import { collection } from 'firebase/firestore';
+import type { Experience } from '@/types/experience';
 
-const experienceDetails = [
-    {
-      id: 'experience-atv',
-      title: 'ATV Rides',
-      description: 'Unleash your adventurous self across whole of our estate. Drive alongside paddy fields, mud and water to enjoy one of a kind ride.'
-    },
-    {
-      id: 'experience-shooting',
-      title: 'Target Shooting',
-      description: 'It is a great test of skill and accuracy. Challenge your buddies to win a mini competition among each other.'
-    },
-    {
-      id: 'experience-hike',
-      title: 'Pahangala Hike',
-      description: 'The trek heads though the forests to a scenic mountain top where you will love the views. Our guide will accompany you on this adventure.'
-    }
-];
 
 export default function ExperiencesPage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'experience-hike');
-  const experienceImages = PlaceHolderImages.filter(p => p.id.startsWith('experience-'));
+  
+  const firestore = useFirestore();
+  const experiencesCollectionRef = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'experiences') : null),
+    [firestore]
+  );
+  const { data: experiences, isLoading } = useCollection<Experience>(experiencesCollectionRef);
+
 
   return (
     <div className="flex flex-col">
@@ -64,18 +57,16 @@ export default function ExperiencesPage() {
             <h2 className="font-headline text-4xl text-foreground mt-2">EXPERIENCES</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
-            {experienceDetails.map((experience) => {
-              const image = experienceImages.find(img => img.id === experience.id);
-              return (
+             {isLoading && <p className="text-center col-span-3">Loading experiences...</p>}
+             {experiences?.map((experience) => (
                 <div key={experience.id} className="text-center">
-                  {image && (
+                  {experience.imageUrl && (
                     <div className="relative h-96 mb-6">
                       <Image
-                        src={image.imageUrl}
+                        src={experience.imageUrl}
                         alt={experience.title}
                         fill
                         className="object-cover"
-                        data-ai-hint={image.imageHint}
                       />
                     </div>
                   )}
@@ -84,8 +75,7 @@ export default function ExperiencesPage() {
                     {experience.description}
                   </p>
                 </div>
-              );
-            })}
+              ))}
           </div>
           <div className="text-center mt-12">
             <Button variant="outline" className="rounded-none border-primary text-primary hover:bg-primary hover:text-white px-8 py-6 text-sm tracking-wider">
@@ -97,3 +87,5 @@ export default function ExperiencesPage() {
     </div>
   );
 }
+
+    
