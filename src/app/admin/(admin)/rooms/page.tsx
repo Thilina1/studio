@@ -176,7 +176,7 @@ export default function AdminRoomsPage() {
                   <Label htmlFor="imageUrl" className="text-right">Image URL</Label>
                   <Input id="imageUrl" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} className="col-span-3" placeholder="https://example.com/image.png" />
                 </div>
-                 {imageUrl && (
+                 {imageUrl && imageUrl.startsWith('http') && (
                     <div className="grid grid-cols-4 items-center gap-4">
                         <Label className="text-right">Image Preview</Label>
                         <div className="col-span-3">
