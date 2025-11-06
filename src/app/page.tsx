@@ -4,34 +4,13 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Utensils, BedDouble, MountainSnow, Gift, Handshake, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight, MapPin } from 'lucide-react';
+import { Utensils, BedDouble, MountainSnow, Map, Tag, Bed, Building2, RefreshCw, Star, ArrowRight, MapPin } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Link from 'next/link';
-
-
-const accommodationDetails = [
-  {
-    id: "accommodation-1",
-    title: "Luxury Panoramic",
-    description: "Perched in the Dambulla Wing, Luxury Panoramic Rooms showcase breathtaking views of Kandalama Lake, Dambulla Rock, and lush jungles.",
-    rooms: "03 Rooms",
-    view: "Lake View"
-  },
-  {
-    id: "accommodation-2",
-    title: "Luxury",
-    description: "Located in the Sigiriya Wing, our Luxury Rooms blend teak wood interiors and contemporary comforts with views of lush jungles, the Kandalama Lake and iconic Sigiriya Rock.",
-    rooms: "30 Rooms",
-    view: "Garden View"
-  },
-  {
-    id: "accommodation-3",
-    title: "Royal Suite",
-    description: "Expansive panoramic views of the lake, jungle and Sigiriya Rock, elegant living spaces and opulent bathrooms featuring 12-jet Jacuzzis.",
-    rooms: "01 Room",
-    view: "Lake And Mountain View"
-  }
-];
+import { useCollection, useFirestore } from '@/firebase';
+import { useMemoFirebase } from '@/firebase/provider';
+import { collection } from 'firebase/firestore';
+import type { Room } from '@/types/room';
 
 const experienceDetails = [
   {
@@ -75,11 +54,16 @@ const testimonials = [
 export default function Home() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
   const aboutImage = PlaceHolderImages.find((p) => p.id === 'about-us-image');
-  const accommodationImages = PlaceHolderImages.filter(p => p.id.startsWith('accommodation-'));
   const experienceImages = PlaceHolderImages.filter(p => p.id.startsWith('experience-'));
   const testimonialImages = PlaceHolderImages.filter(p => p.id.startsWith('testimonial-'));
   const diningImage = PlaceHolderImages.find(p => p.id === 'dining-wine');
 
+  const firestore = useFirestore();
+  const roomsCollectionRef = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'rooms') : null),
+    [firestore]
+  );
+  const { data: rooms, isLoading } = useCollection<Room>(roomsCollectionRef);
 
   return (
     <div className="flex flex-col">
@@ -238,20 +222,19 @@ export default function Home() {
             className="w-full"
           >
             <CarouselContent>
-              {accommodationDetails.map((accommodation) => {
-                const image = accommodationImages.find(img => img.id === accommodation.id);
+              {isLoading && <p>Loading rooms...</p>}
+              {rooms?.map((accommodation) => {
                 return (
                   <CarouselItem key={accommodation.id} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1">
                       <div className="bg-background">
-                        {image && (
+                        {accommodation.imageUrl && (
                            <div className="relative h-80">
                              <Image
-                               src={image.imageUrl}
+                               src={accommodation.imageUrl}
                                alt={accommodation.title}
                                fill
                                className="object-cover"
-                               data-ai-hint={image.imageHint}
                              />
                            </div>
                         )}
@@ -264,7 +247,7 @@ export default function Home() {
                             {accommodation.description}
                           </p>
                           <div className="flex items-center justify-center gap-4 text-sm text-foreground my-8">
-                            <span>{accommodation.rooms}</span>
+                            <span>{accommodation.roomCount} Rooms</span>
                             <div className="w-px h-4 bg-border"></div>
                             <span>{accommodation.view}</span>
                           </div>
