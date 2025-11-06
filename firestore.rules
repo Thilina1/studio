@@ -62,19 +62,20 @@ service cloud.firestore {
      */
     match /rooms/{roomId} {
       allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+      allow write: if isAdmin();
     }
 
     /**
      * @description Manages reservation information.
      * @path /reservations/{reservationId}
      * @allow (get, list) Anyone can read reservation details.
-     * @deny (create, update, delete)  No one can write
-     * @principle Allow all reads, deny all writes
+     * @allow (create) Signed-in users can create reservations.
+     * @deny (update, delete) No one can update or delete reservations for now.
+     * @principle Allow reads and creation for signed-in users.
      */
     match /reservations/{reservationId} {
       allow get, list: if true;
-      allow create: if false;
+      allow create: if isSignedIn();
       allow update: if false;
       allow delete: if false;
     }
@@ -96,12 +97,13 @@ service cloud.firestore {
      * @description Manages guest information.
      * @path /guests/{guestId}
      * @allow (get, list) Anyone can read guest details.
-     * @deny (create, update, delete) No one can write guest data
-     * @principle Allow all reads, deny all writes.
+     * @allow (create) Signed-in users can create guest entries.
+     * @deny (update, delete) No one can write guest data.
+     * @principle Allow reads and creation for signed-in users.
      */
     match /guests/{guestId} {
       allow get, list: if true;
-      allow create: if false;
+      allow create: if isSignedIn();
       allow update: if false;
       allow delete: if false;
     }
