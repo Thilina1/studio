@@ -20,7 +20,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2, Edit } from 'lucide-react';
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import {
   collection,
@@ -29,18 +29,11 @@ import {
   addDoc,
   updateDoc
 } from 'firebase/firestore';
-import {
-    getStorage,
-    ref,
-    uploadBytesResumable,
-    getDownloadURL,
-} from 'firebase/storage';
 import { useCollection, useFirestore } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
 import type { Room } from '@/types/room';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { Progress } from '@/components/ui/progress';
 import Image from 'next/image';
 
 export default function AdminRoomsPage() {
@@ -51,13 +44,10 @@ export default function AdminRoomsPage() {
     const [roomCount, setRoomCount] = useState('');
     const [view, setView] = useState('');
     const [pricePerNight, setPricePerNight] = useState('');
-    const [imageFile, setImageFile] = useState<File | null>(null);
-    const [uploadProgress, setUploadProgress] = useState(0);
-    const [isUploading, setIsUploading] = useState(false);
+    const [imageUrl, setImageUrl] = useState('');
 
     const { toast } = useToast();
     const firestore = useFirestore();
-    const storage = useMemo(() => getStorage(), []);
 
     const roomsCollectionRef = useMemoFirebase(
         () => (firestore ? collection(firestore, 'rooms') : null),
@@ -72,9 +62,7 @@ export default function AdminRoomsPage() {
         setRoomCount('');
         setView('');
         setPricePerNight('');
-        setImageFile(null);
-        setUploadProgress(0);
-        setIsUploading(false);
+        setImageUrl('');
     };
 
     const handleOpenDialog = (room: Room | null = null) => {
@@ -85,17 +73,11 @@ export default function AdminRoomsPage() {
             setRoomCount(room.roomCount.toString());
             setView(room.view);
             setPricePerNight(room.pricePerNight.toString());
-            // Image cannot be re-populated in file input
+            setImageUrl(room.imageUrl || '');
         } else {
             resetForm();
         }
         setIsDialogOpen(true);
-    };
-
-    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files && e.target.files[0]) {
-            setImageFile(e.target.files[0]);
-        }
     };
 
     const handleFormSubmit = async (e: React.FormEvent) => {
@@ -112,34 +94,10 @@ export default function AdminRoomsPage() {
             roomCount: parseInt(roomCount),
             view,
             pricePerNight: parseFloat(pricePerNight),
-            imageUrl: editingRoom?.imageUrl || '',
+            imageUrl: imageUrl,
         };
-
-        if (imageFile) {
-            setIsUploading(true);
-            const storageRef = ref(storage, `rooms/${Date.now()}_${imageFile.name}`);
-            const uploadTask = uploadBytesResumable(storageRef, imageFile);
-
-            uploadTask.on('state_changed',
-                (snapshot) => {
-                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-                    setUploadProgress(progress);
-                },
-                (error) => {
-                    console.error("Upload failed:", error);
-                    toast({ variant: 'destructive', title: 'Image Upload Failed', description: error.message });
-                    setIsUploading(false);
-                },
-                async () => {
-                    const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-                    roomData.imageUrl = downloadURL;
-                    await saveRoomData(roomData);
-                    setIsUploading(false);
-                }
-            );
-        } else {
-             await saveRoomData(roomData);
-        }
+        
+        await saveRoomData(roomData);
     };
 
     const saveRoomData = async (roomData: Omit<Room, 'id'>) => {
@@ -215,21 +173,20 @@ export default function AdminRoomsPage() {
                   <Input id="pricePerNight" type="number" step="0.01" value={pricePerNight} onChange={(e) => setPricePerNight(e.target.value)} className="col-span-3" required />
                 </div>
                 <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="image" className="text-right">Image</Label>
-                  <Input id="image" type="file" onChange={handleImageChange} className="col-span-3" accept="image/*" />
+                  <Label htmlFor="imageUrl" className="text-right">Image URL</Label>
+                  <Input id="imageUrl" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} className="col-span-3" placeholder="https://example.com/image.png" />
                 </div>
-                {isUploading && <Progress value={uploadProgress} className="col-span-4" />}
-                 {editingRoom?.imageUrl && !imageFile && (
+                 {imageUrl && (
                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label className="text-right">Current Image</Label>
+                        <Label className="text-right">Image Preview</Label>
                         <div className="col-span-3">
-                            <Image src={editingRoom.imageUrl} alt={editingRoom.title} width={100} height={100} className="rounded-md object-cover"/>
+                            <Image src={imageUrl} alt={title} width={100} height={100} className="rounded-md object-cover"/>
                         </div>
                     </div>
                  )}
               </div>
               <DialogFooter>
-                <Button type="submit" disabled={isUploading}>{isUploading ? 'Uploading...' : 'Save Room'}</Button>
+                <Button type="submit">Save Room</Button>
               </DialogFooter>
             </form>
           </DialogContent>
