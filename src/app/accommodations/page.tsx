@@ -76,13 +76,17 @@ export default function AccommodationsPage() {
                 <div key={accommodation.id} className="bg-background overflow-hidden">
                   <div className="grid md:grid-cols-2 items-center">
                     <div className="relative h-80 md:h-full min-h-[300px]">
-                      {accommodation.imageUrl && (
+                      {accommodation.imageUrl ? (
                         <Image
                           src={accommodation.imageUrl}
                           alt={accommodation.title}
                           fill
                           className="object-cover"
                         />
+                      ) : (
+                        <div className="h-full w-full bg-muted flex items-center justify-center text-muted-foreground">
+                            No Image
+                        </div>
                       )}
                     </div>
                     <div className="p-8 text-center">

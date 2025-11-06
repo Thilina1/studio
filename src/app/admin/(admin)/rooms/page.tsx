@@ -101,12 +101,12 @@ export default function AdminRoomsPage() {
     const handleFormSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (!title || !description || !roomCount || !view || !pricePerNight || (!imageFile && !editingRoom)) {
-            toast({ variant: 'destructive', title: 'Missing Fields', description: 'Please fill out all fields and select an image.' });
+        if (!title || !description || !roomCount || !view || !pricePerNight) {
+            toast({ variant: 'destructive', title: 'Missing Fields', description: 'Please fill out all required fields.' });
             return;
         }
 
-        const roomData = {
+        const roomData:Omit<Room, 'id'> = {
             title,
             description,
             roomCount: parseInt(roomCount),
@@ -272,7 +272,7 @@ export default function AdminRoomsPage() {
                 {rooms?.map((room) => (
                   <TableRow key={room.id}>
                     <TableCell>
-                        {room.imageUrl && <Image src={room.imageUrl} alt={room.title} width={64} height={64} className="rounded-md object-cover h-16 w-16" />}
+                        {room.imageUrl ? <Image src={room.imageUrl} alt={room.title} width={64} height={64} className="rounded-md object-cover h-16 w-16" /> : <div className="h-16 w-16 bg-muted rounded-md flex items-center justify-center text-xs text-muted-foreground">No Image</div>}
                     </TableCell>
                     <TableCell className="font-medium">{room.title}</TableCell>
                     <TableCell>${room.pricePerNight.toFixed(2)}</TableCell>
