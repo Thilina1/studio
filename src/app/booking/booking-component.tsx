@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useFirestore, useDoc, useAuth, useUser } from '@/firebase';
-import { doc, collection, addDoc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, collection, addDoc, setDoc } from 'firebase/firestore';
 import { differenceInCalendarDays, format } from 'date-fns';
 import type { Room } from '@/types/room';
 import type { Guest } from '@/types/guest';
@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
-import { Calendar as CalendarIcon, User as UserIcon, Bed, Wallet } from 'lucide-react';
+import { Calendar as CalendarIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { useMemoFirebase } from '@/firebase/provider';
@@ -58,7 +58,7 @@ export default function BookingPageComponent() {
   const { data: room, isLoading: isRoomLoading } = useDoc<Room>(roomRef);
 
   const numberOfNights = useMemo(() => {
-    if (checkInDate && checkOutDate) {
+    if (checkInDate && checkOutDate && checkOutDate > checkInDate) {
       return differenceInCalendarDays(checkOutDate, checkInDate);
     }
     return 0;
@@ -80,7 +80,7 @@ export default function BookingPageComponent() {
   const handleBooking = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!user || !firestore || !room) {
+    if (!user || !firestore || !room || !checkInDate || !checkOutDate) {
         toast({ variant: 'destructive', title: 'Error', description: 'Could not submit booking. Please try again later.' });
         return;
     }
@@ -109,8 +109,8 @@ export default function BookingPageComponent() {
             roomTitle: room.title,
             guestName: `${firstName} ${lastName}`,
             guestEmail: email,
-            checkInDate: format(checkInDate!, 'yyyy-MM-dd'),
-            checkOutDate: format(checkOutDate!, 'yyyy-MM-dd'),
+            checkInDate: format(checkInDate, 'yyyy-MM-dd'),
+            checkOutDate: format(checkOutDate, 'yyyy-MM-dd'),
             numberOfGuests: numGuests,
             totalCost: totalCost,
             bookingDate: new Date().toISOString(),
@@ -158,7 +158,7 @@ export default function BookingPageComponent() {
                 </div>
                 <div className="flex justify-between items-center">
                     <span className="text-muted-foreground">Number of nights</span>
-                    <span className="font-semibold">{numberOfNights}</span>
+                    <span className="font-semibold">{numberOfNights > 0 ? numberOfNights : '-'}</span>
                 </div>
                  <div className="border-t my-2"></div>
                 <div className="flex justify-between items-center text-lg">
@@ -203,7 +203,13 @@ export default function BookingPageComponent() {
                                         </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0">
-                                        <Calendar mode="single" selected={checkOutDate} onSelect={setCheckOutDate} disabled={{ before: checkInDate || new Date() }} />
+                                        <Calendar mode="single" selected={checkOutDate} onSelect={(date) => {
+                                            if (checkInDate && date && date <= checkInDate) {
+                                                toast({ variant: 'destructive', title: 'Invalid Date', description: 'Check-out date must be after check-in date.' });
+                                            } else {
+                                                setCheckOutDate(date);
+                                            }
+                                        }} disabled={{ before: checkInDate ? new Date(checkInDate.getTime() + 86400000) : new Date() }} />
                                     </PopoverContent>
                                 </Popover>
                              </div>
@@ -234,7 +240,7 @@ export default function BookingPageComponent() {
                         </div>
                     </CardContent>
                     <CardFooter>
-                        <Button type="submit" className="w-full" disabled={isUserLoading || !user}>
+                        <Button type="submit" className="w-full" disabled={isUserLoading || !user || numberOfNights <= 0}>
                            Request to Book
                         </Button>
                     </CardFooter>
@@ -246,5 +252,3 @@ export default function BookingPageComponent() {
     </div>
   );
 }
-
-    
