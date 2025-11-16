@@ -44,7 +44,9 @@ export async function checkAvailability(roomId: string, startDate: Date, endDate
   const requestedInterval = { start: startDate, end: endDate };
 
   // Initialize counts for each day in the requested interval
-  eachDayOfInterval(requestedInterval).forEach(day => {
+  // We go up to but not including the checkout date.
+  const intervalDays = eachDayOfInterval({start: startDate, end: new Date(endDate.getTime() - 1) });
+  intervalDays.forEach(day => {
     // We only care about the date part, so we format it.
     dailyBookedCounts[day.toISOString().split('T')[0]] = 0;
   });
@@ -56,7 +58,9 @@ export async function checkAvailability(roomId: string, startDate: Date, endDate
     const reservationEndDate = new Date(reservation.checkOutDate);
 
     // Iterate through each day of the confirmed reservation
-    eachDayOfInterval({ start: reservationStartDate, end: reservationEndDate }).forEach(dayOfBooking => {
+    const bookingDays = eachDayOfInterval({ start: reservationStartDate, end: new Date(reservationEndDate.getTime() - 1) });
+    
+    bookingDays.forEach(dayOfBooking => {
       // If this day is within the user's requested range, increment the booked count for that day.
       const dayKey = dayOfBooking.toISOString().split('T')[0];
       if (dailyBookedCounts.hasOwnProperty(dayKey)) {
