@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarHeader, SidebarContent, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { LogOut, Settings, PanelsTopLeft, BedDouble, Tag, Users, UserCircle, MountainSnow } from 'lucide-react';
+import { LogOut, Settings, PanelsTopLeft, BedDouble, Tag, Users, UserCircle, MountainSnow, CalendarCheck } from 'lucide-react';
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -74,7 +74,7 @@ export default function AdminLayout({
               <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="Bookings">
                   <Link href="/admin/bookings">
-                      <BedDouble />
+                      <CalendarCheck />
                       <span>Bookings</span>
                   </Link>
                 </SidebarMenuButton>

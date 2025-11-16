@@ -84,13 +84,14 @@ service cloud.firestore {
      * @path /reservations/{reservationId}
      * @allow (get, list) Anyone can read reservation details.
      * @allow (create) Signed-in users can create reservations.
-     * @deny (update, delete) No one can update or delete reservations for now.
-     * @principle Allow reads and creation for signed-in users.
+     * @allow (update) Only admins can update reservation status.
+     * @deny (delete) No one can delete reservations for now.
+     * @principle Allow reads, creation for users, and updates for admins.
      */
     match /reservations/{reservationId} {
       allow get, list: if true;
       allow create: if isSignedIn();
-      allow update: if false;
+      allow update: if isAdmin();
       allow delete: if false;
     }
 
@@ -123,4 +124,5 @@ service cloud.firestore {
     }
   }
 }
+
     

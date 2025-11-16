@@ -48,15 +48,27 @@
           "type": "string",
           "description": "Reference to Room. (Relationship: Room 1:N Reservation)"
         },
+        "roomTitle": {
+          "type": "string",
+          "description": "Denormalized title of the room for easy display."
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Denormalized name of the guest for easy display."
+        },
+        "guestEmail": {
+          "type": "string",
+          "description": "Denormalized email of the guest for easy display."
+        },
         "checkInDate": {
           "type": "string",
-          "description": "Date and time of check-in.",
-          "format": "date-time"
+          "description": "Date of check-in.",
+          "format": "date"
         },
         "checkOutDate": {
           "type": "string",
-          "description": "Date and time of check-out.",
-          "format": "date-time"
+          "description": "Date of check-out.",
+          "format": "date"
         },
         "numberOfGuests": {
           "type": "number",
@@ -75,19 +87,25 @@
           "type": "string",
           "description": "Any special requests made by the guest."
         },
-        "promotionCodeId": {
+        "status": {
           "type": "string",
-          "description": "Reference to PromotionCode. (Relationship: PromotionCode 1:N Reservation)"
+          "description": "The current status of the reservation.",
+          "enum": ["pending", "confirmed", "cancelled"]
         }
       },
       "required": [
         "id",
         "guestId",
         "roomId",
+        "roomTitle",
+        "guestName",
+        "guestEmail",
         "checkInDate",
         "checkOutDate",
         "numberOfGuests",
-        "totalCost"
+        "totalCost",
+        "bookingDate",
+        "status"
       ]
     },
     "Room": {
@@ -351,4 +369,5 @@
     "reasoning": "This Firestore structure is designed to manage hotel bookings and related data, prioritizing security, scalability, and ease of debugging. It leverages denormalization for authorization independence and structural segregation for simplified security rules.\n\n**Authorization Independence (CRITICAL):** The design avoids hierarchical authorization dependencies (`get()`). All authorization data is denormalized into the documents, eliminating the need to fetch parent data for access control. This is particularly important for maintaining atomicity in transactions and batches.\n\n**Admin Users:** Admin users are stored in a separate `roles_admin` collection. The presence of a document with the user's UID in this collection grants admin privileges. This approach is simple and efficient.\n\n**Rooms and Reservations:** Rooms are stored in a root-level collection `/rooms`. Reservations are stored in a root-level collection `/reservations`. The Reservation document contains the `guestId`, and `roomId` which can be used to query the data.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure `list` operations. Admin users have read access to all documents. This access is controlled by checking for the existence of a document in the `/roles_admin` collection. Guests can access their own reservations by quering the `reservations` collection with their own `guestId`.\n\n**Invariants:** The structure supports the integrity of ownership, timestamps, and denormalized data. Security rules enforce that only admins can create or modify rooms and promotion codes."
   }
 }
+
     

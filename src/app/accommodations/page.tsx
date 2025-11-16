@@ -8,6 +8,7 @@ import { useCollection, useFirestore } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
 import { collection } from 'firebase/firestore';
 import type { Room } from '@/types/room';
+import Link from 'next/link';
 
 export default function AccommodationsPage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
@@ -110,9 +111,11 @@ export default function AccommodationsPage() {
                         <Button variant="link" className="text-foreground font-semibold tracking-wider hover:text-primary">
                           MORE DETAILS
                         </Button>
-                        <Button className="bg-primary text-primary-foreground rounded-sm font-semibold tracking-wider hover:bg-primary/90">
-                          BOOK NOW
-                        </Button>
+                        <Link href={`/booking?roomId=${accommodation.id}`} passHref>
+                            <Button className="bg-primary text-primary-foreground rounded-sm font-semibold tracking-wider hover:bg-primary/90">
+                            BOOK NOW
+                            </Button>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -124,3 +127,5 @@ export default function AccommodationsPage() {
     </div>
   );
 }
+
+    
