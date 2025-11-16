@@ -2,9 +2,9 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { useFirestore, useDoc, useAuth, useUser } from '@/firebase';
-import { doc, collection, addDoc, setDoc } from 'firebase/firestore';
-import { differenceInCalendarDays, format } from 'date-fns';
+import { useFirestore, useDoc, useAuth, useUser, useCollection } from '@/firebase';
+import { doc, collection, addDoc, setDoc, query, where } from 'firebase/firestore';
+import { differenceInCalendarDays, format, addDays, eachDayOfInterval, startOfDay } from 'date-fns';
 import type { Room } from '@/types/room';
 import type { Guest } from '@/types/guest';
 import type { Reservation } from '@/types/reservation';
@@ -31,6 +31,7 @@ export default function BookingPageComponent() {
   const { toast } = useToast();
 
   const roomId = searchParams.get('roomId');
+  const today = startOfDay(new Date());
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -40,14 +41,19 @@ export default function BookingPageComponent() {
 
   const [checkInDate, setCheckInDate] = useState<Date | undefined>(() => {
     const cin = searchParams.get('checkIn');
-    return cin ? new Date(cin) : new Date();
+    try {
+        if (cin && new Date(cin) > today) return new Date(cin);
+    } catch {}
+    return addDays(today, 1);
   });
   const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(() => {
     const cout = searchParams.get('checkOut');
-    if (cout) return new Date(cout);
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow;
+    const cin = searchParams.get('checkIn');
+    const cinDate = cin ? new Date(cin) : addDays(today, 1);
+    try {
+        if (cout && new Date(cout) > cinDate) return new Date(cout);
+    } catch {}
+    return addDays(cinDate, 1);
   });
   const [numGuests, setNumGuests] = useState<number>(() => {
       const guests = searchParams.get('guests');
@@ -56,6 +62,47 @@ export default function BookingPageComponent() {
 
   const roomRef = useMemoFirebase(() => (firestore && roomId ? doc(firestore, 'rooms', roomId) : null), [firestore, roomId]);
   const { data: room, isLoading: isRoomLoading } = useDoc<Room>(roomRef);
+
+  const reservationsQuery = useMemoFirebase(
+    () =>
+      firestore && roomId
+        ? query(
+            collection(firestore, 'reservations'),
+            where('roomId', '==', roomId),
+            where('status', '==', 'confirmed'),
+            where('checkOutDate', '>=', today.toISOString().split('T')[0])
+          )
+        : null,
+    [firestore, roomId, today]
+  );
+  const { data: reservations, isLoading: reservationsLoading } = useCollection<Reservation>(reservationsQuery);
+  
+  const [bookedDates, setBookedDates] = useState<Date[]>([]);
+
+  useEffect(() => {
+    if (room && reservations) {
+      const dailyBookings: Record<string, number> = {};
+
+      for (const res of reservations) {
+        const interval = eachDayOfInterval({
+          start: new Date(res.checkInDate),
+          end: addDays(new Date(res.checkOutDate), -1),
+        });
+
+        for (const day of interval) {
+          const dateString = day.toISOString().split('T')[0];
+          dailyBookings[dateString] = (dailyBookings[dateString] || 0) + 1;
+        }
+      }
+
+      const disabledDates = Object.keys(dailyBookings)
+        .filter(dateString => dailyBookings[dateString] >= room.roomCount)
+        .map(dateString => new Date(dateString + 'T12:00:00Z'));
+      
+      setBookedDates(disabledDates);
+    }
+  }, [room, reservations]);
+
 
   const numberOfNights = useMemo(() => {
     if (checkInDate && checkOutDate && checkOutDate > checkInDate) {
@@ -128,7 +175,9 @@ export default function BookingPageComponent() {
     }
   };
 
-  if (isRoomLoading || isUserLoading) {
+  const isLoading = isRoomLoading || isUserLoading || reservationsLoading;
+
+  if (isLoading) {
     return <div className="container mx-auto p-4 text-center">Loading...</div>;
   }
 
@@ -189,7 +238,7 @@ export default function BookingPageComponent() {
                                         </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0">
-                                        <Calendar mode="single" selected={checkInDate} onSelect={setCheckInDate} disabled={{ before: new Date() }} />
+                                        <Calendar mode="single" selected={checkInDate} onSelect={setCheckInDate} disabled={[{ before: today }, ...bookedDates]} />
                                     </PopoverContent>
                                 </Popover>
                              </div>
@@ -209,7 +258,7 @@ export default function BookingPageComponent() {
                                             } else {
                                                 setCheckOutDate(date);
                                             }
-                                        }} disabled={{ before: checkInDate ? new Date(checkInDate.getTime() + 86400000) : new Date() }} />
+                                        }} disabled={[{ before: checkInDate ? addDays(checkInDate, 1) : today }, ...bookedDates]} />
                                     </PopoverContent>
                                 </Popover>
                              </div>
