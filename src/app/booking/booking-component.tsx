@@ -1,10 +1,11 @@
+
 'use client';
 import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { useFirestore, useDoc, useAuth, useUser, useCollection } from '@/firebase';
-import { doc, collection, addDoc, setDoc, query, where } from 'firebase/firestore';
-import { differenceInCalendarDays, format, addDays, eachDayOfInterval, startOfDay } from 'date-fns';
+import { useFirestore, useDoc, useAuth, useUser } from '@/firebase';
+import { doc, collection, addDoc, setDoc } from 'firebase/firestore';
+import { differenceInCalendarDays, format, addDays, startOfDay } from 'date-fns';
 import type { Room } from '@/types/room';
 import type { Guest } from '@/types/guest';
 import type { Reservation } from '@/types/reservation';
@@ -61,47 +62,6 @@ export default function BookingPageComponent() {
 
   const roomRef = useMemo(() => (firestore && roomId ? doc(firestore, 'rooms', roomId) : null), [firestore, roomId]);
   const { data: room, isLoading: isRoomLoading } = useDoc<Room>(roomRef);
-
-  const reservationsQuery = useMemo(
-    () =>
-      firestore && roomId
-        ? query(
-            collection(firestore, 'reservations'),
-            where('roomId', '==', roomId),
-            where('status', '==', 'confirmed'),
-            where('checkOutDate', '>=', today.toISOString().split('T')[0])
-          )
-        : null,
-    [firestore, roomId, today]
-  );
-  const { data: reservations, isLoading: reservationsLoading } = useCollection<Reservation>(reservationsQuery);
-  
-  const [bookedDates, setBookedDates] = useState<Date[]>([]);
-
-  useEffect(() => {
-    if (room && reservations) {
-      const dailyBookings: Record<string, number> = {};
-
-      for (const res of reservations) {
-        const interval = eachDayOfInterval({
-          start: new Date(res.checkInDate),
-          end: addDays(new Date(res.checkOutDate), -1),
-        });
-
-        for (const day of interval) {
-          const dateString = day.toISOString().split('T')[0];
-          dailyBookings[dateString] = (dailyBookings[dateString] || 0) + 1;
-        }
-      }
-
-      const disabledDates = Object.keys(dailyBookings)
-        .filter(dateString => dailyBookings[dateString] >= room.roomCount)
-        .map(dateString => new Date(dateString + 'T12:00:00Z'));
-      
-      setBookedDates(disabledDates);
-    }
-  }, [room, reservations]);
-
 
   const numberOfNights = useMemo(() => {
     if (checkInDate && checkOutDate && checkOutDate > checkInDate) {
@@ -174,7 +134,7 @@ export default function BookingPageComponent() {
     }
   };
 
-  const isLoading = isRoomLoading || isUserLoading || reservationsLoading;
+  const isLoading = isRoomLoading || isUserLoading;
 
   if (isLoading) {
     return <div className="container mx-auto p-4 text-center">Loading...</div>;
@@ -237,7 +197,7 @@ export default function BookingPageComponent() {
                                         </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0">
-                                        <Calendar mode="single" selected={checkInDate} onSelect={setCheckInDate} disabled={[{ before: today }, ...bookedDates]} />
+                                        <Calendar mode="single" selected={checkInDate} onSelect={setCheckInDate} disabled={[{ before: today }]} />
                                     </PopoverContent>
                                 </Popover>
                              </div>
@@ -257,7 +217,7 @@ export default function BookingPageComponent() {
                                             } else {
                                                 setCheckOutDate(date);
                                             }
-                                        }} disabled={[{ before: checkInDate ? addDays(checkInDate, 1) : today }, ...bookedDates]} />
+                                        }} disabled={[{ before: checkInDate ? addDays(checkInDate, 1) : today }]} />
                                     </PopoverContent>
                                 </Popover>
                              </div>
