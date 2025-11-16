@@ -19,7 +19,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { MoreHorizontal, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { collection, doc, updateDoc, orderBy, query } from 'firebase/firestore';
+import { collection, doc, updateDoc, query } from 'firebase/firestore';
 import { useCollection, useFirestore } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
 import type { Reservation, ReservationStatus } from '@/types/reservation';
@@ -37,7 +37,7 @@ export default function AdminBookingsPage() {
     const firestore = useFirestore();
 
     const reservationsCollectionRef = useMemoFirebase(
-        () => (firestore ? query(collection(firestore, 'reservations'), orderBy('bookingDate', 'desc')) : null),
+        () => (firestore ? query(collection(firestore, 'reservations')) : null),
         [firestore]
     );
     const { data: reservations, isLoading, error } = useCollection<Reservation>(reservationsCollectionRef);
