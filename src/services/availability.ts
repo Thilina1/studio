@@ -1,5 +1,5 @@
 
-import { initializeFirebase } from '@/firebase';
+import { initializeFirebase } from '@/firebase/server-init';
 import { collection, getDocs, query, where, doc, getDoc } from 'firebase/firestore';
 import { eachDayOfInterval, isWithinInterval } from 'date-fns';
 import type { Reservation } from '@/types/reservation';
