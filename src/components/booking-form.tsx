@@ -14,31 +14,18 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon, User, Plus, Minus } from 'lucide-react';
 import { format, addDays } from 'date-fns';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
 export function BookingForm() {
     const router = useRouter();
-    const searchParams = useSearchParams();
     const { toast } = useToast();
 
-    const [checkInDate, setCheckInDate] = useState<Date | undefined>(() => {
-        const cin = searchParams.get('checkIn');
-        return cin ? new Date(cin) : new Date();
-    });
-    const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(() => {
-        const cout = searchParams.get('checkOut');
-        if (cout) return new Date(cout);
-        const cin = searchParams.get('checkIn');
-        return addDays(cin ? new Date(cin) : new Date(), 1);
-    });
-    const [guests, setGuests] = useState(() => {
-        const adults = searchParams.get('adults');
-        const children = searchParams.get('children');
-        return {
-            adults: adults ? parseInt(adults, 10) : 2,
-            children: children ? parseInt(children, 10) : 0,
-        };
+    const [checkInDate, setCheckInDate] = useState<Date | undefined>(new Date());
+    const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(addDays(new Date(), 1));
+    const [guests, setGuests] = useState({
+        adults: 2,
+        children: 0,
     });
     const [isGuestsPopoverOpen, setIsGuestsPopoverOpen] = useState(false);
 
@@ -72,7 +59,8 @@ export function BookingForm() {
     query.set('adults', guests.adults.toString());
     query.set('children', guests.children.toString());
 
-    router.push(`/accommodations?${query.toString()}`);
+    // Navigate to accommodations page, which will now just display all rooms
+    router.push(`/accommodations`);
   };
 
   return (
@@ -190,7 +178,7 @@ export function BookingForm() {
             <button className="text-white text-sm">I have a promotional code</button>
           </div>
           <Button onClick={handleFindRoom} className="bg-primary text-primary-foreground rounded-none text-base font-semibold tracking-wider h-full md:col-span-1 hover:bg-primary/90">
-            FIND ROOM
+            CHECK AVAILABILITY
           </Button>
         </div>
       </div>
