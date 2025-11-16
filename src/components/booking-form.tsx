@@ -53,14 +53,8 @@ export function BookingForm() {
       return;
     }
 
-    const query = new URLSearchParams();
-    query.set('checkIn', format(checkInDate, 'yyyy-MM-dd'));
-    query.set('checkOut', format(checkOutDate, 'yyyy-MM-dd'));
-    query.set('adults', guests.adults.toString());
-    query.set('children', guests.children.toString());
-
-    // Navigate to accommodations page, which will now just display all rooms
-    router.push(`/accommodations`);
+    // Navigate to availability page, which will display all rooms with their calendars
+    router.push(`/availability`);
   };
 
   return (
