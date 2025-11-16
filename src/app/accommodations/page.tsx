@@ -9,16 +9,70 @@ import { useMemoFirebase } from '@/firebase/provider';
 import { collection } from 'firebase/firestore';
 import type { Room } from '@/types/room';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { getRoomAvailability } from '@/ai/flows/room-availability';
+import { format } from 'date-fns';
 
-export default function AccommodationsPage() {
+type RoomWithAvailability = Room & { availability: number | null };
+
+function AccommodationsListComponent() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
   const firestore = useFirestore();
+  const searchParams = useSearchParams();
+
+  const [checkIn, setCheckIn] = useState<string | null>(null);
+  const [checkOut, setCheckOut] = useState<string | null>(null);
+  const [roomsWithAvailability, setRoomsWithAvailability] = useState<RoomWithAvailability[]>([]);
+  const [isChecking, setIsChecking] = useState(false);
 
   const roomsCollectionRef = useMemoFirebase(
     () => (firestore ? collection(firestore, 'rooms') : null),
     [firestore]
   );
-  const { data: rooms, isLoading } = useCollection<Room>(roomsCollectionRef);
+  const { data: rooms, isLoading: isLoadingRooms } = useCollection<Room>(roomsCollectionRef);
+
+  useEffect(() => {
+    const cin = searchParams.get('checkIn');
+    const cout = searchParams.get('checkOut');
+    setCheckIn(cin);
+    setCheckOut(cout);
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (!rooms || !checkIn || !checkOut) {
+        if (rooms) {
+            setRoomsWithAvailability(rooms.map(r => ({ ...r, availability: null })));
+        }
+        return;
+    };
+
+    const checkAvailability = async () => {
+        setIsChecking(true);
+        const availabilityPromises = rooms.map(async (room) => {
+            try {
+                const result = await getRoomAvailability({ 
+                    roomId: room.id, 
+                    startDate: checkIn, 
+                    endDate: checkOut 
+                });
+                return { ...room, availability: result.availableCount };
+            } catch (error) {
+                console.error(`Failed to get availability for room ${room.id}`, error);
+                return { ...room, availability: null }; // or some error state
+            }
+        });
+
+        const newRoomsWithAvailability = await Promise.all(availabilityPromises);
+        setRoomsWithAvailability(newRoomsWithAvailability);
+        setIsChecking(false);
+    };
+
+    checkAvailability();
+  }, [rooms, checkIn, checkOut]);
+
+  const isLoading = isLoadingRooms || isChecking;
+  const hasSearchParams = checkIn && checkOut;
 
   return (
     <div className="flex flex-col">
@@ -71,9 +125,18 @@ export default function AccommodationsPage() {
 
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
+          {hasSearchParams && (
+            <div className="text-center mb-12">
+                <h3 className="text-2xl font-headline text-foreground">
+                    Showing availability for <span className="text-primary">{format(new Date(checkIn!), 'MMM dd, yyyy')}</span> to <span className="text-primary">{format(new Date(checkOut!), 'MMM dd, yyyy')}</span>
+                </h3>
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-1 gap-12">
             {isLoading && <p className="text-center">Loading accommodations...</p>}
-            {rooms?.map((accommodation) => (
+            {roomsWithAvailability?.map((accommodation) => {
+              const isSoldOut = hasSearchParams && accommodation.availability !== null && accommodation.availability <= 0;
+              return (
                 <div key={accommodation.id} className="bg-background overflow-hidden">
                   <div className="grid md:grid-cols-2 items-center">
                     <div className="relative h-80 md:h-full min-h-[300px]">
@@ -99,7 +162,13 @@ export default function AccommodationsPage() {
                         {accommodation.description}
                       </p>
                       <div className="flex items-center justify-center gap-4 text-sm text-foreground my-8">
-                        <span>{accommodation.roomCount} Rooms</span>
+                        {hasSearchParams && accommodation.availability !== null ? (
+                          <span className={`${isSoldOut ? 'text-destructive' : 'text-green-600'} font-bold`}>
+                            {accommodation.availability} Rooms Available
+                          </span>
+                        ) : (
+                          <span>{accommodation.roomCount} Rooms</span>
+                        )}
                         <div className="w-px h-4 bg-border"></div>
                         <span>{accommodation.view}</span>
                       </div>
@@ -111,16 +180,22 @@ export default function AccommodationsPage() {
                         <Button variant="link" className="text-foreground font-semibold tracking-wider hover:text-primary">
                           MORE DETAILS
                         </Button>
-                        <Link href={`/booking?roomId=${accommodation.id}`} passHref>
+                        {isSoldOut ? (
+                           <Button disabled className="bg-muted text-muted-foreground rounded-sm font-semibold tracking-wider">
+                            SOLD OUT
+                          </Button>
+                        ) : (
+                          <Link href={`/booking?roomId=${accommodation.id}&checkIn=${checkIn}&checkOut=${checkOut}`} passHref>
                             <Button className="bg-primary text-primary-foreground rounded-sm font-semibold tracking-wider hover:bg-primary/90">
-                            BOOK NOW
+                              BOOK NOW
                             </Button>
-                        </Link>
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </div>
                 </div>
-              ))}
+              )})}
           </div>
         </div>
       </section>
@@ -128,4 +203,11 @@ export default function AccommodationsPage() {
   );
 }
 
-    
+
+export default function AccommodationsPage() {
+    return (
+        <Suspense fallback={<div className="text-center p-8">Loading...</div>}>
+            <AccommodationsListComponent />
+        </Suspense>
+    )
+}

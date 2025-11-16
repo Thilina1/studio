@@ -13,12 +13,33 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon, User, Plus, Minus } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, addDays } from 'date-fns';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 export function BookingForm() {
-    const [checkInDate, setCheckInDate] = useState<Date | undefined>(new Date(2025, 10, 1));
-    const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(new Date(2025, 10, 2));
-    const [guests, setGuests] = useState({ adults: 2, children: 0 });
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const { toast } = useToast();
+
+    const [checkInDate, setCheckInDate] = useState<Date | undefined>(() => {
+        const cin = searchParams.get('checkIn');
+        return cin ? new Date(cin) : new Date();
+    });
+    const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(() => {
+        const cout = searchParams.get('checkOut');
+        if (cout) return new Date(cout);
+        const cin = searchParams.get('checkIn');
+        return addDays(cin ? new Date(cin) : new Date(), 1);
+    });
+    const [guests, setGuests] = useState(() => {
+        const adults = searchParams.get('adults');
+        const children = searchParams.get('children');
+        return {
+            adults: adults ? parseInt(adults, 10) : 2,
+            children: children ? parseInt(children, 10) : 0,
+        };
+    });
     const [isGuestsPopoverOpen, setIsGuestsPopoverOpen] = useState(false);
 
 
@@ -33,6 +54,25 @@ export function BookingForm() {
         }
         return prev;
     });
+  };
+
+  const handleFindRoom = () => {
+    if (!checkInDate || !checkOutDate) {
+      toast({
+        variant: 'destructive',
+        title: 'Please select dates',
+        description: 'You must select a check-in and check-out date.',
+      });
+      return;
+    }
+
+    const query = new URLSearchParams();
+    query.set('checkIn', format(checkInDate, 'yyyy-MM-dd'));
+    query.set('checkOut', format(checkOutDate, 'yyyy-MM-dd'));
+    query.set('adults', guests.adults.toString());
+    query.set('children', guests.children.toString());
+
+    router.push(`/accommodations?${query.toString()}`);
   };
 
   return (
@@ -67,7 +107,12 @@ export function BookingForm() {
                 <Calendar
                   mode="single"
                   selected={checkInDate}
-                  onSelect={setCheckInDate}
+                  onSelect={(date) => {
+                      setCheckInDate(date);
+                      if (date && checkOutDate && date >= checkOutDate) {
+                          setCheckOutDate(addDays(date, 1));
+                      }
+                  }}
                   initialFocus
                   disabled={{ before: new Date() }}
                 />
@@ -92,7 +137,7 @@ export function BookingForm() {
                   selected={checkOutDate}
                   onSelect={setCheckOutDate}
                   initialFocus
-                  disabled={{ before: checkInDate || new Date() }}
+                  disabled={{ before: checkInDate ? addDays(checkInDate, 1) : addDays(new Date(), 1) }}
                 />
               </PopoverContent>
             </Popover>
@@ -144,7 +189,7 @@ export function BookingForm() {
           <div className="bg-black/50 p-3 md:col-span-1 flex items-center justify-center">
             <button className="text-white text-sm">I have a promotional code</button>
           </div>
-          <Button className="bg-primary text-primary-foreground rounded-none text-base font-semibold tracking-wider h-full md:col-span-1 hover:bg-primary/90">
+          <Button onClick={handleFindRoom} className="bg-primary text-primary-foreground rounded-none text-base font-semibold tracking-wider h-full md:col-span-1 hover:bg-primary/90">
             FIND ROOM
           </Button>
         </div>
