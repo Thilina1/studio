@@ -51,9 +51,10 @@ function AvailabilityDisplay() {
         const dailyBookings: Record<string, number> = {};
 
         for (const res of roomReservations) {
+          // The interval should not include the check-out day itself, as a guest can check in on that day.
           const interval = eachDayOfInterval({
             start: new Date(res.checkInDate),
-            end: addDays(new Date(res.checkOutDate), -1), // Exclude checkout day
+            end: addDays(new Date(res.checkOutDate), -1), 
           });
 
           for (const day of interval) {
@@ -63,11 +64,14 @@ function AvailabilityDisplay() {
         }
         
         const disabledDates = Object.keys(dailyBookings)
+            // A date is disabled if the number of bookings is greater than or equal to the room count
             .filter(dateString => dailyBookings[dateString] >= room.roomCount)
-            .map(dateString => new Date(dateString + 'T12:00:00Z')); // Use noon to avoid timezone issues
+            // Using noon helps avoid timezone-related date shifts
+            .map(dateString => new Date(dateString + 'T12:00:00Z'));
 
         bookedDatesMap[room.id] = disabledDates;
         
+        // Check if today is fully booked to disable the "Book Now" button
         const isFullyBookedToday = (dailyBookings[today.toISOString().split('T')[0]] || 0) >= room.roomCount;
         fullyBookedMap[room.id] = isFullyBookedToday;
       }
