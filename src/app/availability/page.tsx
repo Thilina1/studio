@@ -9,7 +9,6 @@ import type { Reservation } from '@/types/reservation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar } from '@/components/ui/calendar';
 import { addDays, eachDayOfInterval, startOfDay } from 'date-fns';
-import { useMemoFirebase } from '@/firebase/provider';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -19,13 +18,13 @@ function AvailabilityDisplay() {
   const firestore = useFirestore();
   const today = startOfDay(new Date());
 
-  const roomsCollectionRef = useMemoFirebase(
+  const roomsCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'rooms') : null),
     [firestore]
   );
   const { data: rooms, isLoading: roomsLoading } = useCollection<Room>(roomsCollectionRef);
 
-  const reservationsQuery = useMemoFirebase(
+  const reservationsQuery = useMemo(
     () =>
       firestore
         ? query(

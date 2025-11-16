@@ -5,7 +5,7 @@ import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 import { Bed, Building2 } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
-import { useMemoFirebase } from '@/firebase/provider';
+import { useMemo } from 'react';
 import { collection } from 'firebase/firestore';
 import type { Room } from '@/types/room';
 import Link from 'next/link';
@@ -15,7 +15,7 @@ function AccommodationsListComponent() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
   const firestore = useFirestore();
 
-  const roomsCollectionRef = useMemoFirebase(
+  const roomsCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'rooms') : null),
     [firestore]
   );

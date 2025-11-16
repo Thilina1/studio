@@ -5,7 +5,7 @@ import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 import { RefreshCw } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
-import { useMemoFirebase } from '@/firebase/provider';
+import { useMemo } from 'react';
 import { collection } from 'firebase/firestore';
 import type { Experience } from '@/types/experience';
 
@@ -14,7 +14,7 @@ export default function ExperiencesPage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'experience-hike');
   
   const firestore = useFirestore();
-  const experiencesCollectionRef = useMemoFirebase(
+  const experiencesCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'experiences') : null),
     [firestore]
   );

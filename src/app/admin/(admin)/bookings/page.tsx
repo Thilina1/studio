@@ -21,10 +21,10 @@ import { MoreHorizontal, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { collection, doc, updateDoc, query } from 'firebase/firestore';
 import { useCollection, useFirestore } from '@/firebase';
-import { useMemoFirebase } from '@/firebase/provider';
 import type { Reservation, ReservationStatus } from '@/types/reservation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { format } from 'date-fns';
+import { useMemo } from 'react';
 
 const statusStyles = {
     pending: 'bg-yellow-500/20 text-yellow-700 border-yellow-500/50',
@@ -36,7 +36,7 @@ export default function AdminBookingsPage() {
     const { toast } = useToast();
     const firestore = useFirestore();
 
-    const reservationsCollectionRef = useMemoFirebase(
+    const reservationsCollectionRef = useMemo(
         () => (firestore ? query(collection(firestore, 'reservations')) : null),
         [firestore]
     );

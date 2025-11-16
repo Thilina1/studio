@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Table,
@@ -20,7 +21,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2, Edit } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import {
   collection,
@@ -30,7 +31,6 @@ import {
   updateDoc
 } from 'firebase/firestore';
 import { useCollection, useFirestore } from '@/firebase';
-import { useMemoFirebase } from '@/firebase/provider';
 import type { Room } from '@/types/room';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -49,7 +49,7 @@ export default function AdminRoomsPage() {
     const { toast } = useToast();
     const firestore = useFirestore();
 
-    const roomsCollectionRef = useMemoFirebase(
+    const roomsCollectionRef = useMemo(
         () => (firestore ? collection(firestore, 'rooms') : null),
         [firestore]
     );
@@ -254,3 +254,4 @@ export default function AdminRoomsPage() {
     </div>
   );
 }
+

@@ -8,7 +8,7 @@ import { Utensils, BedDouble, MountainSnow, Map, Tag, Bed, Building2, RefreshCw,
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Link from 'next/link';
 import { useCollection, useFirestore } from '@/firebase';
-import { useMemoFirebase } from '@/firebase/provider';
+import { useMemo } from 'react';
 import { collection } from 'firebase/firestore';
 import type { Room } from '@/types/room';
 
@@ -59,7 +59,7 @@ export default function Home() {
   const diningImage = PlaceHolderImages.find(p => p.id === 'dining-wine');
 
   const firestore = useFirestore();
-  const roomsCollectionRef = useMemoFirebase(
+  const roomsCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'rooms') : null),
     [firestore]
   );

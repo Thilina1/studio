@@ -20,7 +20,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import {
   collection,
@@ -32,7 +32,6 @@ import {
   createUserWithEmailAndPassword,
 } from 'firebase/auth';
 import { useCollection, useFirestore, useAuth } from '@/firebase';
-import { useMemoFirebase } from '@/firebase/provider';
 import type { AdminUser } from '@/types/admin-user';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
@@ -46,7 +45,7 @@ export default function AdminUsersPage() {
   const firestore = useFirestore();
   const auth = useAuth();
 
-  const usersCollectionRef = useMemoFirebase(
+  const usersCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'roles_admin') : null),
     [firestore]
   );
@@ -268,3 +267,4 @@ export default function AdminUsersPage() {
     </div>
   );
 }
+

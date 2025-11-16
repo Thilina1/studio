@@ -19,7 +19,6 @@ import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
-import { useMemoFirebase } from '@/firebase/provider';
 
 
 export default function BookingPageComponent() {
@@ -60,10 +59,10 @@ export default function BookingPageComponent() {
       return guests ? parseInt(guests) : 2;
   });
 
-  const roomRef = useMemoFirebase(() => (firestore && roomId ? doc(firestore, 'rooms', roomId) : null), [firestore, roomId]);
+  const roomRef = useMemo(() => (firestore && roomId ? doc(firestore, 'rooms', roomId) : null), [firestore, roomId]);
   const { data: room, isLoading: isRoomLoading } = useDoc<Room>(roomRef);
 
-  const reservationsQuery = useMemoFirebase(
+  const reservationsQuery = useMemo(
     () =>
       firestore && roomId
         ? query(
