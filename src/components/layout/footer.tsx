@@ -1,3 +1,4 @@
+
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -10,10 +11,8 @@ const footerNav = [
   { name: 'Home', href: '/' },
   { name: 'Accommodation', href: '/accommodations' },
   { name: 'Experiences', href: '/experiences' },
-  { name: 'Offers', href: '/offers' },
   { name: 'Gallery', href: '/gallery' },
   { name: 'Events', href: '/events' },
-  { name: 'Facilities', href: '/facilities' },
 ];
 
 const footerNavRight = [
