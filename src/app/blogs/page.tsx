@@ -1,0 +1,96 @@
+'use client';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { BookingForm } from '@/components/booking-form';
+import { useCollection, useFirestore } from '@/firebase';
+import { useMemo } from 'react';
+import { collection } from 'firebase/firestore';
+import type { Blog } from '@/types/blog';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { format } from 'date-fns';
+
+export default function BlogsPage() {
+  const heroImage = PlaceHolderImages.find((p) => p.id === 'blog-hero');
+
+  const firestore = useFirestore();
+  const blogsCollectionRef = useMemo(
+    () => (firestore ? collection(firestore, 'blogs') : null),
+    [firestore]
+  );
+  const { data: blogs, isLoading } = useCollection<Blog>(blogsCollectionRef);
+
+  return (
+    <div className="flex flex-col">
+      <section className="relative h-[50vh] min-h-[400px] w-full">
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white z-10 w-full px-4 flex items-center justify-center">
+          <div className="flex flex-col items-center justify-center">
+            <h1 className="font-headline text-5xl md:text-7xl tracking-wider font-normal text-white/90">
+              Our Blog
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      <div className="bg-background">
+        <div className="py-8">
+          <BookingForm />
+        </div>
+      </div>
+
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <p className="text-sm tracking-[0.2em] text-muted-foreground">LATEST STORIES</p>
+            <h2 className="font-headline text-4xl text-foreground mt-2">FROM OUR BLOG</h2>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {isLoading && <p className="text-center col-span-3">Loading blog posts...</p>}
+            {blogs?.map((post) => (
+              <div key={post.id} className="bg-secondary rounded-lg overflow-hidden shadow-lg">
+                {post.imageUrl && (
+                  <div className="relative h-64">
+                    <Image
+                      src={post.imageUrl}
+                      alt={post.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className="p-6">
+                  <p className="text-sm text-muted-foreground mb-2">
+                    {post.publishDate ? format(new Date(post.publishDate), 'MMMM d, yyyy') : ''}
+                  </p>
+                  <h3 className="font-headline text-2xl text-foreground mb-4 h-20 overflow-hidden">{post.title}</h3>
+                  <div
+                    className="text-muted-foreground text-sm leading-relaxed h-24 overflow-hidden"
+                    dangerouslySetInnerHTML={{ __html: post.content.substring(0, 150) + '...' }}
+                  />
+                  <div className="mt-6">
+                    <Button asChild variant="link" className="p-0 text-primary hover:text-primary/80">
+                       <Link href={`/blogs/${post.id}`}>
+                        Read More
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

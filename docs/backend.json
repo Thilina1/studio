@@ -228,6 +228,46 @@
         "lastName",
         "email"
       ]
+    },
+    "Blog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Blog",
+      "type": "object",
+      "description": "Represents a blog post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the blog post."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the blog post."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the blog post in HTML or Markdown."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of a header image for the blog post."
+        },
+        "author": {
+          "type": "string",
+          "description": "The name of the author."
+        },
+        "publishDate": {
+          "type": "string",
+          "description": "Date the blog post was published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "author",
+        "publishDate"
+      ]
     }
   },
   "auth": {
@@ -314,6 +354,22 @@
             {
               "name": "experienceId",
               "description": "The unique identifier of the experience."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/blogs/{blogId}",
+        "definition": {
+          "entityName": "Blog",
+          "schema": {
+            "$ref": "#/backend/entities/Blog"
+          },
+          "description": "Collection to store blog posts.",
+          "params": [
+            {
+              "name": "blogId",
+              "description": "The unique identifier of the blog post."
             }
           ]
         }

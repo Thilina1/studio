@@ -21,7 +21,7 @@ const footerNavRight = [
     { name: 'Location', href: '#' },
     { name: 'Reviews', href: '#' },
     { name: 'Sustainability', href: '#' },
-    { name: 'Blog', href: '#' },
+    { name: 'Blog', href: '/blogs' },
 ]
 
 export function Footer() {
