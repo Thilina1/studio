@@ -82,10 +82,6 @@ export function Header() {
     };
   }, []);
 
-  if (pathname.startsWith('/admin')) {
-    return null;
-  }
-
   return (
     <header className={cn(
       "w-full z-50 transition-all duration-300",
