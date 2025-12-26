@@ -73,24 +73,6 @@
       "imageHint": "floating breakfast"
     },
     {
-      "id": "event-wedding",
-      "description": "An outdoor wedding ceremony setup with white chairs and flowers overlooking a lake.",
-      "imageUrl": "https://images.unsplash.com/photo-1565223393297-e86230f63b4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvdXRkb29yJTIwd2VkZGluZ3xlbnwwfHx8fDE3NjIwMTYwNDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "outdoor wedding"
-    },
-    {
-      "id": "event-conference",
-      "description": "A large conference room with many attendees listening to a speaker.",
-      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb25mZXJlbmNlfGVufDB8fHx8MTc2MjAxNjA0MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "conference event"
-    },
-    {
-      "id": "event-party",
-      "description": "People dancing and socializing at an elegant outdoor party at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1517457373958-b7bdd4e87205?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJ0eSUyMGV2ZW50fGVufDB8fHx8MTc2MjAxNjA0MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "party event"
-    },
-    {
       "id": "blog-hero",
       "description": "Person writing in a notebook on a wooden table.",
       "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibG9nJTIwd3JpdGluZ3xlbnwwfHx8fDE3MjkwNTcyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",

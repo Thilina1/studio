@@ -12,7 +12,6 @@ const footerNav = [
   { name: 'Accommodation', href: '/accommodations' },
   { name: 'Experiences', href: '/experiences' },
   { name: 'Gallery', href: '/gallery' },
-  { name: 'Events', href: '/events' },
 ];
 
 const footerNavRight = [
