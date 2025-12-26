@@ -19,7 +19,6 @@ const navLinks = [
   { href: '/events', label: 'EVENTS' },
   { href: '/offers', label: 'OFFERS' },
   { href: '/gallery', label: 'GALLERY' },
-  { href: '/collection', label: 'COLLECTION' },
 ];
 
 const MessengerIcon = (props: React.SVGProps<SVGSVGElement>) => (
