@@ -11,24 +11,7 @@ import { useCollection, useFirestore } from '@/firebase';
 import { useMemo } from 'react';
 import { collection } from 'firebase/firestore';
 import type { Room } from '@/types/room';
-
-const experienceDetails = [
-  {
-    id: 'experience-atv',
-    title: 'ATV Rides',
-    description: 'Unleash your adventurous self across whole of our estate. Drive alongside paddy fields, mud and water to enjoy one of a kind ride.'
-  },
-  {
-    id: 'experience-shooting',
-    title: 'Target Shooting',
-    description: 'It is a great test of skill and accuracy. Challenge your buddies to win a mini competition among each other.'
-  },
-  {
-    id: 'experience-hike',
-    title: 'Pahangala Hike',
-    description: 'The trek heads though the forests to a scenic mountain top where you will love the views. Our guide will accompany you on this adventure.'
-  }
-];
+import type { Experience } from '@/types/experience';
 
 const testimonials = [
   {
@@ -54,16 +37,22 @@ const testimonials = [
 export default function Home() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
   const aboutImage = PlaceHolderImages.find((p) => p.id === 'about-us-image');
-  const experienceImages = PlaceHolderImages.filter(p => p.id.startsWith('experience-'));
   const testimonialImages = PlaceHolderImages.filter(p => p.id.startsWith('testimonial-'));
   const diningImage = PlaceHolderImages.find(p => p.id === 'dining-wine');
 
   const firestore = useFirestore();
+
   const roomsCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'rooms') : null),
     [firestore]
   );
-  const { data: rooms, isLoading } = useCollection<Room>(roomsCollectionRef);
+  const { data: rooms, isLoading: roomsLoading } = useCollection<Room>(roomsCollectionRef);
+
+  const experiencesCollectionRef = useMemo(
+    () => (firestore ? collection(firestore, 'experiences') : null),
+    [firestore]
+  );
+  const { data: experiences, isLoading: experiencesLoading } = useCollection<Experience>(experiencesCollectionRef);
 
   return (
     <div className="flex flex-col">
@@ -222,7 +211,7 @@ export default function Home() {
             className="w-full"
           >
             <CarouselContent>
-              {isLoading && <p>Loading rooms...</p>}
+              {roomsLoading && <p>Loading rooms...</p>}
               {rooms?.map((accommodation) => {
                 return (
                   <CarouselItem key={accommodation.id} className="md:basis-1/2 lg:basis-1/3">
@@ -318,18 +307,17 @@ export default function Home() {
             <h2 className="font-headline text-4xl text-foreground mt-2">EXPERIENCES</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
-            {experienceDetails.map((experience) => {
-              const image = experienceImages.find(img => img.id === experience.id);
+            {experiencesLoading && <p className="col-span-3 text-center">Loading experiences...</p>}
+            {experiences?.map((experience) => {
               return (
                 <div key={experience.id} className="text-center">
-                  {image && (
+                  {experience.imageUrl && (
                     <div className="relative h-96 mb-6">
                       <Image
-                        src={image.imageUrl}
+                        src={experience.imageUrl}
                         alt={experience.title}
                         fill
                         className="object-cover"
-                        data-ai-hint={image.imageHint}
                       />
                     </div>
                   )}
