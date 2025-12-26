@@ -20,6 +20,14 @@ export default function BlogsPage() {
   );
   const { data: blogs, isLoading } = useCollection<Blog>(blogsCollectionRef);
 
+  // Helper to safely truncate content and strip HTML for display
+  const createSnippet = (htmlContent: string, length: number = 150) => {
+    if (!htmlContent) return '';
+    const text = htmlContent.replace(/<[^>]+>/g, '');
+    if (text.length <= length) return text;
+    return text.substring(0, length) + '...';
+  };
+
   return (
     <div className="flex flex-col">
       <section className="relative h-[50vh] min-h-[400px] w-full">
@@ -55,30 +63,45 @@ export default function BlogsPage() {
             <p className="text-sm tracking-[0.2em] text-muted-foreground">LATEST STORIES</p>
             <h2 className="font-headline text-4xl text-foreground mt-2">FROM OUR BLOG</h2>
           </div>
+          
+          {isLoading && (
+            <div className="text-center col-span-full">
+                <p>Loading blog posts...</p>
+            </div>
+           )}
+
+          {!isLoading && !blogs?.length && (
+            <div className="text-center col-span-full">
+                <p>No blog posts found.</p>
+            </div>
+          )}
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {isLoading && <p className="text-center col-span-3">Loading blog posts...</p>}
             {blogs?.map((post) => (
-              <div key={post.id} className="bg-secondary rounded-lg overflow-hidden shadow-lg">
-                {post.imageUrl && (
-                  <div className="relative h-64">
-                    <Image
-                      src={post.imageUrl}
-                      alt={post.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <div className="p-6">
+              <div key={post.id} className="bg-secondary rounded-lg overflow-hidden shadow-lg flex flex-col">
+                <div className="relative h-64 w-full">
+                    {post.imageUrl ? (
+                        <Image
+                        src={post.imageUrl}
+                        alt={post.title}
+                        fill
+                        className="object-cover"
+                        />
+                    ) : (
+                        <div className="w-full h-full bg-muted flex items-center justify-center">
+                            <span className="text-muted-foreground">No Image</span>
+                        </div>
+                    )}
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
                   <p className="text-sm text-muted-foreground mb-2">
-                    {post.publishDate ? format(new Date(post.publishDate), 'MMMM d, yyyy') : ''}
+                    {post.publishDate ? format(new Date(post.publishDate), 'MMMM d, yyyy') : 'Date not available'}
                   </p>
-                  <h3 className="font-headline text-2xl text-foreground mb-4 h-20 overflow-hidden">{post.title}</h3>
-                  <div
-                    className="text-muted-foreground text-sm leading-relaxed h-24 overflow-hidden"
-                    dangerouslySetInnerHTML={{ __html: post.content ? post.content.substring(0, 150) + '...' : '' }}
-                  />
-                  <div className="mt-6">
+                  <h3 className="font-headline text-2xl text-foreground mb-4 flex-grow">{post.title || 'Untitled Post'}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    {createSnippet(post.content)}
+                  </p>
+                  <div className="mt-auto">
                     <Button asChild variant="link" className="p-0 text-primary hover:text-primary/80">
                        <Link href={`/blogs/${post.id}`}>
                         Read More
