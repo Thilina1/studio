@@ -76,7 +76,7 @@ export default function BlogsPage() {
                   <h3 className="font-headline text-2xl text-foreground mb-4 h-20 overflow-hidden">{post.title}</h3>
                   <div
                     className="text-muted-foreground text-sm leading-relaxed h-24 overflow-hidden"
-                    dangerouslySetInnerHTML={{ __html: post.content.substring(0, 150) + '...' }}
+                    dangerouslySetInnerHTML={{ __html: post.content ? post.content.substring(0, 150) + '...' : '' }}
                   />
                   <div className="mt-6">
                     <Button asChild variant="link" className="p-0 text-primary hover:text-primary/80">
