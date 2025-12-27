@@ -27,6 +27,20 @@ export default function BlogsPage() {
     if (text.length <= length) return text;
     return text.substring(0, length) + '...';
   };
+  
+  const formatDate = (timestamp: any) => {
+    if (!timestamp) return 'Date not available';
+    // Firestore Timestamps have a toDate() method
+    if (timestamp.toDate) {
+      return format(timestamp.toDate(), 'MMMM d, yyyy');
+    }
+    // Handle string dates
+    try {
+      return format(new Date(timestamp), 'MMMM d, yyyy');
+    } catch {
+      return 'Invalid date';
+    }
+  };
 
   return (
     <div className="flex flex-col">
@@ -80,10 +94,10 @@ export default function BlogsPage() {
             {blogs?.map((post) => (
               <div key={post.id} className="bg-secondary rounded-lg overflow-hidden shadow-lg flex flex-col">
                 <div className="relative h-64 w-full">
-                    {post.imageUrl ? (
+                    {post.contentImage ? (
                         <Image
-                        src={post.imageUrl}
-                        alt={post.title}
+                        src={post.contentImage.replace('dl=1', 'raw=1')}
+                        alt={post.header1}
                         fill
                         className="object-cover"
                         />
@@ -95,11 +109,11 @@ export default function BlogsPage() {
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
                   <p className="text-sm text-muted-foreground mb-2">
-                    {post.publishDate ? format(new Date(post.publishDate), 'MMMM d, yyyy') : 'Date not available'}
+                    {formatDate(post.createdAt)}
                   </p>
-                  <h3 className="font-headline text-2xl text-foreground mb-4 flex-grow">{post.title || 'Untitled Post'}</h3>
+                  <h3 className="font-headline text-2xl text-foreground mb-4 flex-grow">{post.header1 || 'Untitled Post'}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                    {createSnippet(post.content)}
+                    {createSnippet(post.content1)}
                   </p>
                   <div className="mt-auto">
                     <Button asChild variant="link" className="p-0 text-primary hover:text-primary/80">

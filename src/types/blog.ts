@@ -1,8 +1,14 @@
 export interface Blog {
   id: string;
-  title: string;
-  content: string;
-  imageUrl: string;
-  author: string;
-  publishDate: string; // ISO 8601 format
+  header1: string;
+  content1: string;
+  content2?: string;
+  contentImage: string;
+  authorId: string;
+  createdAt: any; // Can be a string, or a Firestore Timestamp
+  bookingButtonContent?: string;
+  bookingButtonText?: string;
+  color?: string;
+  featured?: boolean;
+  featuredPosition?: number;
 }
