@@ -12,7 +12,8 @@ import type { Reservation } from '@/types/reservation';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { isWithinInterval, parseISO } from 'date-fns';
+import { isWithinInterval, parseISO, addDays, format, differenceInCalendarDays } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
 
 function BookingsListComponent() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
@@ -35,38 +36,65 @@ function BookingsListComponent() {
   );
   const { data: reservations, isLoading: isLoadingReservations } = useCollection<Reservation>(reservationsCollectionRef);
 
-  const availableRooms = useMemo(() => {
-    if (!rooms || !reservations || !checkIn || !checkOut) {
-      return rooms; // Return all rooms if dates aren't selected or data is loading
+  const processedRooms = useMemo(() => {
+    if (!rooms || !checkIn || !checkOut) {
+      return rooms?.map(room => ({ ...room, isAvailable: false, nextAvailable: null })) || [];
     }
-    
+
+    if (!reservations) { // Still loading reservations
+        return [];
+    }
+
     const selectedStart = parseISO(checkIn);
     const selectedEnd = parseISO(checkOut);
+    const stayDuration = differenceInCalendarDays(selectedEnd, selectedStart);
 
-    return rooms.filter(room => {
-      // Find all reservations for the current room
-      const roomReservations = reservations.filter(
-        res => res.roomId === room.id && res.status === 'confirmed'
+    return rooms.map(room => {
+      const roomReservations = reservations
+        .filter(res => res.roomId === room.id && res.status === 'confirmed')
+        .map(res => ({
+            start: parseISO(res.checkInDate),
+            end: parseISO(res.checkOutDate)
+        }))
+        .sort((a, b) => a.start.getTime() - b.start.getTime());
+
+      const isUnavailable = roomReservations.some(res => 
+        selectedStart < res.end && res.start < selectedEnd
       );
 
-      // Check for any overlapping reservation
-      const isUnavailable = roomReservations.some(res => {
-        const existingStart = parseISO(res.checkInDate);
-        const existingEnd = parseISO(res.checkOutDate);
+      if (!isUnavailable) {
+        return { ...room, isAvailable: true, nextAvailable: null };
+      }
 
-        // Overlap conditions:
-        // 1. New booking starts during an existing booking
-        const startsDuring = isWithinInterval(selectedStart, { start: existingStart, end: existingEnd });
-        // 2. New booking ends during an existing booking
-        const endsDuring = isWithinInterval(selectedEnd, { start: existingStart, end: existingEnd });
-        // 3. New booking completely contains an existing booking
-        const containsExisting = isWithinInterval(existingStart, { start: selectedStart, end: selectedEnd }) && isWithinInterval(existingEnd, { start: selectedStart, end: selectedEnd });
-        
-        // A simple overlap check is if one range's start is before the other's end, and vice-versa
-        return selectedStart < existingEnd && existingStart < selectedEnd;
-      });
+      // Logic to find next 7 available days
+      let nextAvailableStart = addDays(selectedEnd, 1);
+      let foundSlot = false;
+      let next7Days: {start: Date, end: Date} | null = null;
+      
+      while(!foundSlot) {
+        const potentialEnd = addDays(nextAvailableStart, 7);
+        const isBlocked = roomReservations.some(res => 
+             nextAvailableStart < res.end && res.start < potentialEnd
+        );
 
-      return !isUnavailable;
+        if (!isBlocked) {
+            next7Days = { start: nextAvailableStart, end: potentialEnd };
+            foundSlot = true;
+        } else {
+             // Jump to the day after the blocking reservation ends
+            const blockingReservation = roomReservations.find(res => nextAvailableStart < res.end && res.start < potentialEnd);
+            if (blockingReservation) {
+                 nextAvailableStart = addDays(blockingReservation.end, 1);
+            } else {
+                 // Should not happen, but as a fallback, just increment by one day
+                 nextAvailableStart = addDays(nextAvailableStart, 1);
+            }
+        }
+        // Safety break
+        if (differenceInCalendarDays(nextAvailableStart, selectedStart) > 365) break;
+      }
+
+      return { ...room, isAvailable: false, nextAvailable: next7Days };
     });
   }, [rooms, reservations, checkIn, checkOut]);
 
@@ -111,14 +139,14 @@ function BookingsListComponent() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-1 gap-12">
             {isLoading && <p className="text-center">Checking availability...</p>}
-            {!isLoading && availableRooms?.length === 0 && (
+            {!isLoading && !processedRooms.length && (
                 <div className="text-center col-span-full bg-background p-12">
-                    <h3 className="font-headline text-2xl text-destructive">No Rooms Available</h3>
-                    <p className="text-muted-foreground mt-4">Unfortunately, there are no rooms available for the selected dates. Please try a different date range.</p>
+                    <h3 className="font-headline text-2xl text-destructive">No Rooms Found</h3>
+                    <p className="text-muted-foreground mt-4">We couldn't find any rooms to check. Please check back later.</p>
                 </div>
             )}
 
-            {availableRooms?.map((accommodation) => {
+            {processedRooms?.map((accommodation) => {
               const bookingLink = `/booking?roomId=${accommodation.id}&checkIn=${checkIn || ''}&checkOut=${checkOut || ''}&guests=${guests || 2}`;
               return (
                 <div key={accommodation.id} className="bg-background overflow-hidden">
@@ -138,6 +166,24 @@ function BookingsListComponent() {
                       )}
                     </div>
                     <div className="p-8 text-center">
+                       <div className="mb-4">
+                        {accommodation.isAvailable ? (
+                          <Badge variant="default" className="bg-green-600 hover:bg-green-700">Available</Badge>
+                        ) : (
+                          <>
+                           <Badge variant="destructive">Not Available</Badge>
+                           {accommodation.nextAvailable && (
+                            <p className="text-sm text-muted-foreground mt-2">
+                                Next available 7-day slot: <br /> 
+                                <span className="font-semibold text-primary">
+                                    {format(accommodation.nextAvailable.start, 'MMM dd')} - {format(accommodation.nextAvailable.end, 'MMM dd, yyyy')}
+                                </span>
+                            </p>
+                           )}
+                          </>
+                        )}
+                      </div>
+
                       <h3 className="font-headline text-3xl text-foreground relative inline-block">
                         {accommodation.title}
                         <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-1/4 border-b-2 border-primary"></div>
@@ -159,7 +205,7 @@ function BookingsListComponent() {
                           MORE DETAILS
                         </Button>
                         <Link href={bookingLink} passHref>
-                          <Button className="bg-primary text-primary-foreground rounded-sm font-semibold tracking-wider hover:bg-primary/90">
+                          <Button className="bg-primary text-primary-foreground rounded-sm font-semibold tracking-wider hover:bg-primary/90" disabled={!accommodation.isAvailable}>
                             BOOK NOW
                           </Button>
                         </Link>
