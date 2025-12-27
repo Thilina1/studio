@@ -33,7 +33,7 @@ export default function BlogPostPage() {
   };
 
   if (isLoading) {
-    return <div className="container mx-auto py-20 px-4 text-center">Loading post...</div>;
+    return <div className="container  mx-auto py-20 px-4 text-center">Loading post...</div>;
   }
 
   if (error) {
@@ -48,6 +48,7 @@ export default function BlogPostPage() {
 
   return (
     <div className="bg-background py-20 pt-32">
+      <br></br>
       <div className="container mx-auto px-4 max-w-4xl">
         <article className="prose prose-lg dark:prose-invert mx-auto">
           <header className="mb-12 border-b pb-8">
