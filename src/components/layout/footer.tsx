@@ -9,7 +9,6 @@ import { usePathname } from 'next/navigation';
 
 const footerNav = [
   { name: 'Home', href: '/' },
-  { name: 'Accommodation', href: '/accommodations' },
   { name: 'Experiences', href: '/experiences' },
   { name: 'Gallery', href: '/gallery' },
 ];
