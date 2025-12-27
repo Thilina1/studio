@@ -50,7 +50,7 @@ export function BookingForm() {
     const checkInString = format(checkInDate, 'yyyy-MM-dd');
     const checkOutString = format(checkOutDate, 'yyyy-MM-dd');
 
-    router.push(`/accommodations?checkIn=${checkInString}&checkOut=${checkOutString}&guests=${totalGuests}`);
+    router.push(`/bookings?checkIn=${checkInString}&checkOut=${checkOutString}&guests=${totalGuests}`);
   };
 
   return (
