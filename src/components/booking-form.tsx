@@ -46,8 +46,11 @@ export function BookingForm() {
       return;
     }
 
-    // Navigate to availability page, which will display all rooms with their calendars
-    router.push(`/availability`);
+    const totalGuests = guests.adults + guests.children;
+    const checkInString = format(checkInDate, 'yyyy-MM-dd');
+    const checkOutString = format(checkOutDate, 'yyyy-MM-dd');
+
+    router.push(`/accommodations?checkIn=${checkInString}&checkOut=${checkOutString}&guests=${totalGuests}`);
   };
 
   return (
