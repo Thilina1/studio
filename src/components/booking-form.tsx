@@ -3,13 +3,6 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon, User, Plus, Minus } from 'lucide-react';
@@ -60,20 +53,7 @@ export function BookingForm() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="bg-background/80 backdrop-blur-sm p-4">
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-0.5">
-          <div className="bg-white p-3 md:col-span-1">
-            <label className="text-xs text-gray-500 block">Nationality</label>
-            <Select defaultValue="non-resident">
-              <SelectTrigger className="border-0 p-0 h-auto text-base focus:ring-0 text-black">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="non-resident">Non-resident</SelectItem>
-                <SelectItem value="resident">Resident</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-0.5">
           <div className="bg-white p-3 md:col-span-1 flex items-center justify-between gap-2">
              <Popover>
               <PopoverTrigger asChild>
