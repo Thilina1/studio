@@ -12,7 +12,7 @@ import type { Reservation } from '@/types/reservation';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { isWithinInterval, parseISO, addDays, format, differenceInCalendarDays } from 'date-fns';
+import { parseISO, addDays, format, differenceInCalendarDays, isWithinInterval } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 
 function BookingsListComponent() {
@@ -38,7 +38,7 @@ function BookingsListComponent() {
 
   const processedRooms = useMemo(() => {
     if (!rooms || !checkIn || !checkOut) {
-      return rooms?.map(room => ({ ...room, isAvailable: false, nextAvailable: null })) || [];
+      return rooms?.map(room => ({ ...room, isAvailable: false, nextAvailableDates: [] })) || [];
     }
 
     if (!reservations) { // Still loading reservations
@@ -47,7 +47,6 @@ function BookingsListComponent() {
 
     const selectedStart = parseISO(checkIn);
     const selectedEnd = parseISO(checkOut);
-    const stayDuration = differenceInCalendarDays(selectedEnd, selectedStart);
 
     return rooms.map(room => {
       const roomReservations = reservations
@@ -63,38 +62,29 @@ function BookingsListComponent() {
       );
 
       if (!isUnavailable) {
-        return { ...room, isAvailable: true, nextAvailable: null };
+        return { ...room, isAvailable: true, nextAvailableDates: [] };
       }
 
-      // Logic to find next 7 available days
-      let nextAvailableStart = addDays(selectedEnd, 1);
-      let foundSlot = false;
-      let next7Days: {start: Date, end: Date} | null = null;
-      
-      while(!foundSlot) {
-        const potentialEnd = addDays(nextAvailableStart, 7);
+      // Logic to find next 7 available individual days
+      const nextAvailableDates: Date[] = [];
+      let currentDate = addDays(new Date(), 1); // Start checking from tomorrow
+
+      while (nextAvailableDates.length < 7) {
         const isBlocked = roomReservations.some(res => 
-             nextAvailableStart < res.end && res.start < potentialEnd
+          currentDate >= res.start && currentDate < res.end
         );
 
         if (!isBlocked) {
-            next7Days = { start: nextAvailableStart, end: potentialEnd };
-            foundSlot = true;
-        } else {
-             // Jump to the day after the blocking reservation ends
-            const blockingReservation = roomReservations.find(res => nextAvailableStart < res.end && res.start < potentialEnd);
-            if (blockingReservation) {
-                 nextAvailableStart = addDays(blockingReservation.end, 1);
-            } else {
-                 // Should not happen, but as a fallback, just increment by one day
-                 nextAvailableStart = addDays(nextAvailableStart, 1);
-            }
+          nextAvailableDates.push(new Date(currentDate));
         }
-        // Safety break
-        if (differenceInCalendarDays(nextAvailableStart, selectedStart) > 365) break;
+
+        currentDate = addDays(currentDate, 1);
+        
+        // Safety break to prevent infinite loops, e.g., if a room is booked for years
+        if (differenceInCalendarDays(currentDate, selectedStart) > 365 * 2) break;
       }
 
-      return { ...room, isAvailable: false, nextAvailable: next7Days };
+      return { ...room, isAvailable: false, nextAvailableDates };
     });
   }, [rooms, reservations, checkIn, checkOut]);
 
@@ -166,19 +156,19 @@ function BookingsListComponent() {
                       )}
                     </div>
                     <div className="p-8 text-center">
-                       <div className="mb-4">
+                       <div className="mb-4 min-h-[60px]">
                         {accommodation.isAvailable ? (
                           <Badge variant="default" className="bg-green-600 hover:bg-green-700">Available</Badge>
                         ) : (
                           <>
                            <Badge variant="destructive">Not Available</Badge>
-                           {accommodation.nextAvailable && (
-                            <p className="text-sm text-muted-foreground mt-2">
-                                Next available 7-day slot: <br /> 
-                                <span className="font-semibold text-primary">
-                                    {format(accommodation.nextAvailable.start, 'MMM dd')} - {format(accommodation.nextAvailable.end, 'MMM dd, yyyy')}
-                                </span>
-                            </p>
+                           {accommodation.nextAvailableDates.length > 0 && (
+                            <div className="text-sm text-muted-foreground mt-2">
+                                <p>Next available dates:</p> 
+                                <p className="font-semibold text-primary text-xs">
+                                    {accommodation.nextAvailableDates.map(date => format(date, 'MMM dd')).join(', ')}
+                                </p>
+                            </div>
                            )}
                           </>
                         )}
@@ -229,3 +219,5 @@ export default function BookingsPage() {
         </Suspense>
     )
 }
+
+    
