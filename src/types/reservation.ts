@@ -1,3 +1,4 @@
+
 export type ReservationStatus = 'pending' | 'confirmed' | 'cancelled';
 
 export interface Reservation {
@@ -7,13 +8,11 @@ export interface Reservation {
   roomTitle: string;
   guestName: string;
   guestEmail: string;
-  checkInDate: string;
-  checkOutDate: string;
+  checkInDate: string; // yyyy-MM-dd
+  checkOutDate: string; // yyyy-MM-dd
   numberOfGuests: number;
   totalCost: number;
-  bookingDate: string;
+  bookingDate: string; // ISO 8601
   status: ReservationStatus;
   specialRequests?: string;
 }
-
-    

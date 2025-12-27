@@ -4,15 +4,15 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Bed, Building2 } from 'lucide-react';
 import { useCollection, useFirestore } from '@/firebase';
 import { useMemo } from 'react';
 import { collection } from 'firebase/firestore';
 import type { Room } from '@/types/room';
+import type { Reservation } from '@/types/reservation';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-
+import { isWithinInterval, parseISO } from 'date-fns';
 
 function BookingsListComponent() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
@@ -23,15 +23,54 @@ function BookingsListComponent() {
   const checkOut = searchParams.get('checkOut');
   const guests = searchParams.get('guests');
 
-
   const roomsCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'rooms') : null),
     [firestore]
   );
-  const { data: rooms, isLoading } = useCollection<Room>(roomsCollectionRef);
+  const { data: rooms, isLoading: isLoadingRooms } = useCollection<Room>(roomsCollectionRef);
 
-  // In a real app, you would filter rooms based on availability using checkIn/checkOut dates
-  // For this prototype, we'll just display all rooms.
+  const reservationsCollectionRef = useMemo(
+    () => (firestore ? collection(firestore, 'reservations') : null),
+    [firestore]
+  );
+  const { data: reservations, isLoading: isLoadingReservations } = useCollection<Reservation>(reservationsCollectionRef);
+
+  const availableRooms = useMemo(() => {
+    if (!rooms || !reservations || !checkIn || !checkOut) {
+      return rooms; // Return all rooms if dates aren't selected or data is loading
+    }
+    
+    const selectedStart = parseISO(checkIn);
+    const selectedEnd = parseISO(checkOut);
+
+    return rooms.filter(room => {
+      // Find all reservations for the current room
+      const roomReservations = reservations.filter(
+        res => res.roomId === room.id && res.status === 'confirmed'
+      );
+
+      // Check for any overlapping reservation
+      const isUnavailable = roomReservations.some(res => {
+        const existingStart = parseISO(res.checkInDate);
+        const existingEnd = parseISO(res.checkOutDate);
+
+        // Overlap conditions:
+        // 1. New booking starts during an existing booking
+        const startsDuring = isWithinInterval(selectedStart, { start: existingStart, end: existingEnd });
+        // 2. New booking ends during an existing booking
+        const endsDuring = isWithinInterval(selectedEnd, { start: existingStart, end: existingEnd });
+        // 3. New booking completely contains an existing booking
+        const containsExisting = isWithinInterval(existingStart, { start: selectedStart, end: selectedEnd }) && isWithinInterval(existingEnd, { start: selectedStart, end: selectedEnd });
+        
+        // A simple overlap check is if one range's start is before the other's end, and vice-versa
+        return selectedStart < existingEnd && existingStart < selectedEnd;
+      });
+
+      return !isUnavailable;
+    });
+  }, [rooms, reservations, checkIn, checkOut]);
+
+  const isLoading = isLoadingRooms || isLoadingReservations;
 
   return (
     <div className="flex flex-col">
@@ -68,12 +107,18 @@ function BookingsListComponent() {
           </div>
       )}
 
-
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-1 gap-12">
-            {isLoading && <p className="text-center">Loading accommodations...</p>}
-            {rooms?.map((accommodation) => {
+            {isLoading && <p className="text-center">Checking availability...</p>}
+            {!isLoading && availableRooms?.length === 0 && (
+                <div className="text-center col-span-full bg-background p-12">
+                    <h3 className="font-headline text-2xl text-destructive">No Rooms Available</h3>
+                    <p className="text-muted-foreground mt-4">Unfortunately, there are no rooms available for the selected dates. Please try a different date range.</p>
+                </div>
+            )}
+
+            {availableRooms?.map((accommodation) => {
               const bookingLink = `/booking?roomId=${accommodation.id}&checkIn=${checkIn || ''}&checkOut=${checkOut || ''}&guests=${guests || 2}`;
               return (
                 <div key={accommodation.id} className="bg-background overflow-hidden">
@@ -138,4 +183,3 @@ export default function BookingsPage() {
         </Suspense>
     )
 }
-
