@@ -39,7 +39,7 @@ function CheckAvailabilityListComponent() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white z-10 w-full px-4 flex items-center justify-center">
             <div className="flex flex-col items-center justify-center">
                 <h1 className="font-headline text-5xl md:text-7xl tracking-wider font-normal text-white/90">
-                    Check Availability
+                    Accommodations
                 </h1>
             </div>
         </div>
