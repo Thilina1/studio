@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'images.getaroom-cdn.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.dropbox.com',
       }
     ],
   },
