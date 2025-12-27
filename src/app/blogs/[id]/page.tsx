@@ -47,7 +47,7 @@ export default function BlogPostPage() {
   const modifiedImageUrl = post.contentImage ? post.contentImage.replace('dl=1', 'raw=1') : '';
 
   return (
-    <div className="bg-background py-20">
+    <div className="bg-background py-20 pt-32">
       <div className="container mx-auto px-4 max-w-4xl">
         <article className="prose prose-lg dark:prose-invert mx-auto">
           <header className="mb-12 border-b pb-8">
