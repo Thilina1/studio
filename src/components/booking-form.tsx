@@ -53,7 +53,7 @@ export function BookingForm() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="bg-background/80 backdrop-blur-sm p-4">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-0.5">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-0.5">
           <div className="bg-white p-3 md:col-span-1 flex items-center justify-between gap-2">
              <Popover>
               <PopoverTrigger asChild>
@@ -147,9 +147,6 @@ export function BookingForm() {
                     </div>
                 </PopoverContent>
             </Popover>
-          </div>
-          <div className="bg-black/50 p-3 md:col-span-1 flex items-center justify-center">
-            <button className="text-white text-sm">I have a promotional code</button>
           </div>
           <Button onClick={handleFindRoom} className="bg-primary text-primary-foreground rounded-none text-base font-semibold tracking-wider h-full md:col-span-1 hover:bg-primary/90">
             CHECK AVAILABILITY
