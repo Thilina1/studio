@@ -7,6 +7,22 @@ import type { Blog } from '@/types/blog';
 // The base URL of your website
 const URL = 'https://your-website-url.com';
 
+const safeGetDate = (timestamp: any): Date => {
+    if (!timestamp) return new Date();
+    if (timestamp.toDate) {
+      return timestamp.toDate();
+    }
+    try {
+      const date = new Date(timestamp);
+      if (!isNaN(date.getTime())) {
+        return date;
+      }
+    } catch (e) {
+      // Invalid date format
+    }
+    return new Date();
+  };
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { firestore } = getSdks();
 
@@ -17,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const data = doc.data() as Blog;
     return {
       url: `${URL}/blogs/${doc.id}`,
-      lastModified: data.createdAt ? new Date(data.createdAt.toDate()) : new Date(),
+      lastModified: safeGetDate(data.createdAt),
       changeFrequency: 'weekly',
       priority: 0.7,
     };
