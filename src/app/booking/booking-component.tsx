@@ -125,7 +125,7 @@ export default function BookingPageComponent() {
             status: 'pending',
             specialRequests: specialRequests,
         };
-        await addDoc(collection(firestore, 'reservations'), reservationData);
+        await addDoc(collection(firestore, 'bookings'), reservationData);
 
         toast({ title: 'Booking Request Sent!', description: 'We have received your request and will confirm shortly.' });
         router.push('/');
@@ -148,6 +148,7 @@ export default function BookingPageComponent() {
 
   return (
     <div className="bg-secondary">
+      <br></br><br></br><br></br>
       <div className="container mx-auto py-20 px-4">
         <h1 className="font-headline text-4xl text-center text-foreground mb-12">Confirm Your Booking</h1>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">

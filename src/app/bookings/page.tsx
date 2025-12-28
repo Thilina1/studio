@@ -37,7 +37,7 @@ function BookingsListComponent() {
   const { data: rooms, isLoading: isLoadingRooms } = useCollection<Room>(roomsCollectionRef);
 
   const reservationsCollectionRef = useMemo(
-    () => (firestore ? collection(firestore, 'reservations') : null),
+    () => (firestore ? collection(firestore, 'bookings') : null),
     [firestore]
   );
   const { data: reservations, isLoading: isLoadingReservations } = useCollection<Reservation>(reservationsCollectionRef);
