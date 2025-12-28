@@ -187,40 +187,20 @@ export default function BookingPageComponent() {
                     </CardHeader>
                     <CardContent className="space-y-6">
                          <div className="grid grid-cols-2 gap-4">
-                             <div className="space-y-2">
+                            <div className="space-y-2">
                                 <Label htmlFor="check-in">Check-in Date</Label>
-                                <Popover>
-                                    <PopoverTrigger asChild>
-                                        <Button id="check-in" variant="outline" className="w-full justify-start text-left font-normal">
-                                        <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {checkInDate ? format(checkInDate, 'PPP') : <span>Pick a date</span>}
-                                        </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0">
-                                        <Calendar mode="single" selected={checkInDate} onSelect={setCheckInDate} disabled={[{ before: today }]} />
-                                    </PopoverContent>
-                                </Popover>
-                             </div>
-                              <div className="space-y-2">
+                                <div id="check-in" className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background/50 px-3 py-2 text-sm">
+                                    <CalendarIcon className="mr-2 h-4 w-4 text-muted-foreground" />
+                                    <span>{checkInDate ? format(checkInDate, 'PPP') : 'N/A'}</span>
+                                </div>
+                            </div>
+                            <div className="space-y-2">
                                 <Label htmlFor="check-out">Check-out Date</Label>
-                                <Popover>
-                                    <PopoverTrigger asChild>
-                                        <Button id="check-out" variant="outline" className="w-full justify-start text-left font-normal">
-                                        <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {checkOutDate ? format(checkOutDate, 'PPP') : <span>Pick a date</span>}
-                                        </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0">
-                                        <Calendar mode="single" selected={checkOutDate} onSelect={(date) => {
-                                            if (checkInDate && date && date <= checkInDate) {
-                                                toast({ variant: 'destructive', title: 'Invalid Date', description: 'Check-out date must be after check-in date.' });
-                                            } else {
-                                                setCheckOutDate(date);
-                                            }
-                                        }} disabled={[{ before: checkInDate ? addDays(checkInDate, 1) : today }]} />
-                                    </PopoverContent>
-                                </Popover>
-                             </div>
+                                <div id="check-out" className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background/50 px-3 py-2 text-sm">
+                                    <CalendarIcon className="mr-2 h-4 w-4 text-muted-foreground" />
+                                    <span>{checkOutDate ? format(checkOutDate, 'PPP') : 'N/A'}</span>
+                                </div>
+                            </div>
                          </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
