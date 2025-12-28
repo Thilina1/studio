@@ -135,7 +135,7 @@ function BookingsListComponent() {
       
       {checkIn && checkOut && (
           <div className="py-4 bg-secondary text-center text-foreground">
-              <p>Showing availability for: <strong>{checkIn}</strong> to <strong>{checkOut}</strong> for <strong>{guests}</strong> guest(s).</p>
+              <p>Showing availability for: <strong>{format(parseISO(checkIn), 'PPP')}</strong> to <strong>{format(parseISO(checkOut), 'PPP')}</strong> for <strong>{guests}</strong> guest(s).</p>
           </div>
       )}
 
