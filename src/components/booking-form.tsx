@@ -46,11 +46,10 @@ export function BookingForm() {
       return;
     }
 
-    const totalGuests = guests.adults + guests.children;
     const checkInString = format(checkInDate, 'yyyy-MM-dd');
     const checkOutString = format(checkOutDate, 'yyyy-MM-dd');
 
-    router.push(`/bookings?checkIn=${checkInString}&checkOut=${checkOutString}&guests=${totalGuests}`);
+    router.push(`/bookings?checkIn=${checkInString}&checkOut=${checkOutString}&adults=${guests.adults}&children=${guests.children}`);
   };
 
   return (

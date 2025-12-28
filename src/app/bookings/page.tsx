@@ -6,7 +6,7 @@ import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 import { useCollection, useFirestore } from '@/firebase';
 import { useMemo, useState } from 'react';
-import { collection } from 'firebase/firestore';
+import { collection, Timestamp } from 'firebase/firestore';
 import type { Room } from '@/types/room';
 import type { Reservation } from '@/types/reservation';
 import Link from 'next/link';
@@ -26,7 +26,9 @@ function BookingsListComponent() {
 
   const checkIn = searchParams.get('checkIn');
   const checkOut = searchParams.get('checkOut');
-  const guests = searchParams.get('guests');
+  const adults = searchParams.get('adults');
+  const children = searchParams.get('children');
+  const guests = (parseInt(adults || '0') + parseInt(children || '0')).toString();
 
   const roomsCollectionRef = useMemo(
     () => (firestore ? collection(firestore, 'rooms') : null),
@@ -55,10 +57,14 @@ function BookingsListComponent() {
     return rooms.map(room => {
       const roomReservations = reservations
         .filter(res => res.roomId === room.id && res.status === 'confirmed')
-        .map(res => ({
-            start: parseISO(res.checkInDate),
-            end: parseISO(res.checkOutDate)
-        }))
+        .map(res => {
+            const checkInDate = (res.checkInDate as unknown as Timestamp)?.toDate ? (res.checkInDate as unknown as Timestamp).toDate() : parseISO(res.checkInDate as any);
+            const checkOutDate = (res.checkOutDate as unknown as Timestamp)?.toDate ? (res.checkOutDate as unknown as Timestamp).toDate() : parseISO(res.checkOutDate as any);
+            return {
+                start: checkInDate,
+                end: checkOutDate
+            }
+        })
         .sort((a, b) => a.start.getTime() - b.start.getTime());
 
       const isUnavailable = roomReservations.some(res => 
@@ -145,7 +151,7 @@ function BookingsListComponent() {
             )}
 
             {processedRooms?.map((accommodation) => {
-              const bookingLink = `/booking?roomId=${accommodation.id}&checkIn=${checkIn || ''}&checkOut=${checkOut || ''}&guests=${guests || 2}`;
+              const bookingLink = `/booking?roomId=${accommodation.id}&checkIn=${checkIn || ''}&checkOut=${checkOut || ''}&adults=${adults || 2}&children=${children || 0}`;
               return (
                 <div key={accommodation.id} className="bg-background overflow-hidden">
                   <div className="grid md:grid-cols-2 items-center">

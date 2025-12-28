@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useFirestore, useDoc, useAuth, useUser } from '@/firebase';
-import { doc, collection, addDoc, setDoc } from 'firebase/firestore';
+import { doc, collection, addDoc, setDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { differenceInCalendarDays, format, addDays, startOfDay } from 'date-fns';
 import type { Room } from '@/types/room';
 import type { Guest } from '@/types/guest';
@@ -15,8 +15,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
@@ -37,6 +35,7 @@ export default function BookingPageComponent() {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [nic, setNic] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
 
   const [checkInDate, setCheckInDate] = useState<Date | undefined>(() => {
@@ -55,10 +54,8 @@ export default function BookingPageComponent() {
     } catch {}
     return addDays(cinDate, 1);
   });
-  const [numGuests, setNumGuests] = useState<number>(() => {
-      const guests = searchParams.get('guests');
-      return guests ? parseInt(guests) : 2;
-  });
+  const adults = useMemo(() => parseInt(searchParams.get('adults') || '2'), [searchParams]);
+  const children = useMemo(() => parseInt(searchParams.get('children') || '0'), [searchParams]);
 
   const roomRef = useMemo(() => (firestore && roomId ? doc(firestore, 'rooms', roomId) : null), [firestore, roomId]);
   const { data: room, isLoading: isRoomLoading } = useDoc<Room>(roomRef);
@@ -105,6 +102,7 @@ export default function BookingPageComponent() {
             lastName,
             email,
             phoneNumber: phone,
+            nic,
         };
         await setDoc(guestRef, guestData, { merge: true });
 
@@ -115,13 +113,17 @@ export default function BookingPageComponent() {
             roomTitle: room.title,
             guestName: `${firstName} ${lastName}`,
             guestEmail: email,
-            checkInDate: format(checkInDate, 'yyyy-MM-dd'),
-            checkOutDate: format(checkOutDate, 'yyyy-MM-dd'),
-            numberOfGuests: numGuests,
-            totalCost: totalCost,
-            bookingDate: new Date().toISOString(),
-            specialRequests: specialRequests,
+            guestPhone: phone,
+            guestNic: nic,
+            checkInDate: Timestamp.fromDate(checkInDate),
+            checkOutDate: Timestamp.fromDate(checkOutDate),
+            adults,
+            children,
+            totalPrice: totalCost,
+            createdAt: serverTimestamp() as Timestamp,
+            updatedAt: serverTimestamp() as Timestamp,
             status: 'pending',
+            specialRequests: specialRequests,
         };
         await addDoc(collection(firestore, 'reservations'), reservationData);
 
@@ -221,6 +223,10 @@ export default function BookingPageComponent() {
                                 <Label htmlFor="phone">Phone Number</Label>
                                 <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required />
                             </div>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="nic">NIC / Passport Number</Label>
+                            <Input id="nic" value={nic} onChange={(e) => setNic(e.target.value)} required />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="special-requests">Special Requests</Label>

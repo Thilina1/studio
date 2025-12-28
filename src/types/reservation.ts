@@ -1,5 +1,6 @@
+import { Timestamp } from "firebase/firestore";
 
-export type ReservationStatus = 'pending' | 'confirmed' | 'cancelled';
+export type ReservationStatus = 'pending' | 'confirmed' | 'cancelled' | 'Booked';
 
 export interface Reservation {
   id: string;
@@ -8,11 +9,15 @@ export interface Reservation {
   roomTitle: string;
   guestName: string;
   guestEmail: string;
-  checkInDate: string; // yyyy-MM-dd
-  checkOutDate: string; // yyyy-MM-dd
-  numberOfGuests: number;
-  totalCost: number;
-  bookingDate: string; // ISO 8601
+  guestNic: string;
+  guestPhone: string;
+  checkInDate: Timestamp; 
+  checkOutDate: Timestamp;
+  adults: number;
+  children: number;
+  totalPrice: number;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
   status: ReservationStatus;
   specialRequests?: string;
 }
