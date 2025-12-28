@@ -11,8 +11,8 @@ export interface Reservation {
   guestEmail: string;
   idCardNumber: string;
   guestPhone: string;
-  checkInDate: Timestamp | string; 
-  checkOutDate: Timestamp | string;
+  checkInDate: string; 
+  checkOutDate: string;
   numberOfGuests: number;
   totalCost: number;
   bookingDate: Timestamp;

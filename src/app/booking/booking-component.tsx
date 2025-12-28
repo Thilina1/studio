@@ -109,23 +109,28 @@ export default function BookingPageComponent() {
         await setDoc(guestRef, guestData, { merge: true });
 
         // Create reservation
-        const reservationData: Omit<Reservation, 'id'> = {
+        const reservationData: Omit<Reservation, 'id' | 'bookingDate'> = {
             guestId: user.uid,
             roomId: room.id,
             roomTitle: room.title,
             guestName: `${firstName} ${lastName}`,
             guestEmail: email,
-            guestPhone: phone,
-            idCardNumber: idCardNumber,
-            checkInDate: Timestamp.fromDate(checkInDate),
-            checkOutDate: Timestamp.fromDate(checkOutDate),
+            checkInDate: format(checkInDate, 'yyyy-MM-dd'),
+            checkOutDate: format(checkOutDate, 'yyyy-MM-dd'),
             numberOfGuests,
             totalCost: totalCost,
-            bookingDate: serverTimestamp() as Timestamp,
-            status: 'pending',
+            status: 'confirmed',
             specialRequests: specialRequests,
+            idCardNumber: idCardNumber,
+            guestPhone: phone
         };
-        await addDoc(collection(firestore, 'reservations'), reservationData);
+        
+        const reservationWithTimestamp = {
+            ...reservationData,
+            bookingDate: serverTimestamp(),
+        }
+
+        await addDoc(collection(firestore, 'reservations'), reservationWithTimestamp);
 
         toast({ title: 'Booking Request Sent!', description: 'We have received your request and will confirm shortly.' });
         router.push('/');

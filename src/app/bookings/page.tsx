@@ -58,8 +58,8 @@ function BookingsListComponent() {
       const roomReservations = reservations
         .filter(res => res.roomId === room.id && res.status === 'confirmed')
         .map(res => {
-            const checkInDate = (res.checkInDate as unknown as Timestamp)?.toDate ? (res.checkInDate as unknown as Timestamp).toDate() : parseISO(res.checkInDate as any);
-            const checkOutDate = (res.checkOutDate as unknown as Timestamp)?.toDate ? (res.checkOutDate as unknown as Timestamp).toDate() : parseISO(res.checkOutDate as any);
+            const checkInDate = parseISO(res.checkInDate);
+            const checkOutDate = parseISO(res.checkOutDate);
             return {
                 start: checkInDate,
                 end: checkOutDate
