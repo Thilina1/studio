@@ -5,15 +5,19 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BookingForm } from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 import { useCollection, useFirestore } from '@/firebase';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { collection } from 'firebase/firestore';
 import type { Room } from '@/types/room';
 import type { Reservation } from '@/types/reservation';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { parseISO, addDays, format, differenceInCalendarDays, isWithinInterval } from 'date-fns';
+import { parseISO, addDays, format, differenceInCalendarDays, eachDayOfInterval } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
+import { Calendar as CalendarIcon } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+
 
 function BookingsListComponent() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-estate');
@@ -38,7 +42,7 @@ function BookingsListComponent() {
 
   const processedRooms = useMemo(() => {
     if (!rooms || !checkIn || !checkOut) {
-      return rooms?.map(room => ({ ...room, isAvailable: false, nextAvailableDates: [] })) || [];
+      return rooms?.map(room => ({ ...room, isAvailable: false, nextAvailableDates: [], bookedDates: [] })) || [];
     }
 
     if (!reservations) { // Still loading reservations
@@ -61,8 +65,12 @@ function BookingsListComponent() {
         selectedStart < res.end && res.start < selectedEnd
       );
 
+      const bookedDates = roomReservations.flatMap(res => 
+        eachDayOfInterval({ start: res.start, end: addDays(res.end, -1) })
+      );
+
       if (!isUnavailable) {
-        return { ...room, isAvailable: true, nextAvailableDates: [] };
+        return { ...room, isAvailable: true, nextAvailableDates: [], bookedDates };
       }
 
       // Logic to find next 7 available individual days
@@ -80,11 +88,11 @@ function BookingsListComponent() {
 
         currentDate = addDays(currentDate, 1);
         
-        // Safety break to prevent infinite loops, e.g., if a room is booked for years
-        if (differenceInCalendarDays(currentDate, selectedStart) > 365 * 2) break;
+        // Safety break to prevent infinite loops
+        if (differenceInCalendarDays(currentDate, new Date()) > 365 * 2) break;
       }
 
-      return { ...room, isAvailable: false, nextAvailableDates };
+      return { ...room, isAvailable: false, nextAvailableDates, bookedDates };
     });
   }, [rooms, reservations, checkIn, checkOut]);
 
@@ -190,10 +198,31 @@ function BookingsListComponent() {
                         <span className="font-bold text-lg text-primary">${accommodation.pricePerNight}</span>
                         <span className="text-sm text-muted-foreground"> / night</span>
                       </div>
-                      <div className="flex gap-2 justify-center">
-                        <Button variant="link" className="text-foreground font-semibold tracking-wider hover:text-primary">
-                          MORE DETAILS
-                        </Button>
+                      <div className="flex gap-2 justify-center items-center">
+                        
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                <Button variant="outline" className="text-foreground font-semibold tracking-wider hover:text-primary">
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    VIEW CALENDAR
+                                </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                    mode="multiple"
+                                    min={1}
+                                    selected={[]}
+                                    disabled={accommodation.bookedDates}
+                                    modifiers={{ booked: accommodation.bookedDates }}
+                                    modifiersClassNames={{
+                                      booked: 'day-booked',
+                                      disabled: 'day-booked',
+                                    }}
+                                    defaultMonth={checkIn ? parseISO(checkIn) : new Date()}
+                                />
+                            </PopoverContent>
+                        </Popover>
+                        
                         <Link href={bookingLink} passHref>
                           <Button className="bg-primary text-primary-foreground rounded-sm font-semibold tracking-wider hover:bg-primary/90" disabled={!accommodation.isAvailable}>
                             BOOK NOW
@@ -219,5 +248,3 @@ export default function BookingsPage() {
         </Suspense>
     )
 }
-
-    
