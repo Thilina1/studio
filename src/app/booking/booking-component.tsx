@@ -35,7 +35,7 @@ export default function BookingPageComponent() {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [nic, setNic] = useState('');
+  const [idCardNumber, setIdCardNumber] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
 
   const [checkInDate, setCheckInDate] = useState<Date | undefined>(() => {
@@ -56,6 +56,8 @@ export default function BookingPageComponent() {
   });
   const adults = useMemo(() => parseInt(searchParams.get('adults') || '2'), [searchParams]);
   const children = useMemo(() => parseInt(searchParams.get('children') || '0'), [searchParams]);
+  const numberOfGuests = useMemo(() => adults + children, [adults, children]);
+
 
   const roomRef = useMemo(() => (firestore && roomId ? doc(firestore, 'rooms', roomId) : null), [firestore, roomId]);
   const { data: room, isLoading: isRoomLoading } = useDoc<Room>(roomRef);
@@ -102,7 +104,7 @@ export default function BookingPageComponent() {
             lastName,
             email,
             phoneNumber: phone,
-            nic,
+            idCardNumber,
         };
         await setDoc(guestRef, guestData, { merge: true });
 
@@ -114,18 +116,16 @@ export default function BookingPageComponent() {
             guestName: `${firstName} ${lastName}`,
             guestEmail: email,
             guestPhone: phone,
-            guestNic: nic,
+            idCardNumber: idCardNumber,
             checkInDate: Timestamp.fromDate(checkInDate),
             checkOutDate: Timestamp.fromDate(checkOutDate),
-            adults,
-            children,
-            totalPrice: totalCost,
-            createdAt: serverTimestamp() as Timestamp,
-            updatedAt: serverTimestamp() as Timestamp,
+            numberOfGuests,
+            totalCost: totalCost,
+            bookingDate: serverTimestamp() as Timestamp,
             status: 'pending',
             specialRequests: specialRequests,
         };
-        await addDoc(collection(firestore, 'bookings'), reservationData);
+        await addDoc(collection(firestore, 'reservations'), reservationData);
 
         toast({ title: 'Booking Request Sent!', description: 'We have received your request and will confirm shortly.' });
         router.push('/');
@@ -226,8 +226,8 @@ export default function BookingPageComponent() {
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="nic">NIC / Passport Number</Label>
-                            <Input id="nic" value={nic} onChange={(e) => setNic(e.target.value)} required />
+                            <Label htmlFor="id-card-number">NIC / Passport Number</Label>
+                            <Input id="id-card-number" value={idCardNumber} onChange={(e) => setIdCardNumber(e.target.value)} required />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="special-requests">Special Requests</Label>

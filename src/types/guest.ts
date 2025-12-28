@@ -4,5 +4,5 @@ export interface Guest {
     lastName: string;
     email: string;
     phoneNumber: string;
-    nic: string;
+    idCardNumber: string;
 }

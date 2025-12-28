@@ -296,7 +296,7 @@
         }
       },
       {
-        "path": "/bookings/{bookingId}",
+        "path": "/reservations/{reservationId}",
         "definition": {
           "entityName": "Reservation",
           "schema": {
@@ -305,8 +305,8 @@
           "description": "Collection to store booking and reservation information.",
           "params": [
             {
-              "name": "bookingId",
-              "description": "The unique identifier of the booking."
+              "name": "reservationId",
+              "description": "The unique identifier of the reservation."
             }
           ]
         }
@@ -376,6 +376,6 @@
         }
       }
     ],
-    "reasoning": "This Firestore structure is designed to manage hotel bookings and related data, prioritizing security, scalability, and ease of debugging. It leverages denormalization for authorization independence and structural segregation for simplified security rules.\n\n**Authorization Independence (CRITICAL):** The design avoids hierarchical authorization dependencies (`get()`). All authorization data is denormalized into the documents, eliminating the need to fetch parent data for access control. This is particularly important for maintaining atomicity in transactions and batches.\n\n**Rooms and Reservations:** Rooms are stored in a root-level collection `/rooms`. Reservations are stored in a root-level collection `/bookings`. The Reservation document contains the `guestId`, and `roomId` which can be used to query the data.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure `list` operations. Guests can access their own reservations by quering the `bookings` collection with their own `guestId`.\n\n**Invariants:** The structure supports the integrity of ownership, timestamps, and denormalized data."
+    "reasoning": "This Firestore structure is designed to manage hotel bookings and related data, prioritizing security, scalability, and ease of debugging. It leverages denormalization for authorization independence and structural segregation for simplified security rules.\n\n**Authorization Independence (CRITICAL):** The design avoids hierarchical authorization dependencies (`get()`). All authorization data is denormalized into the documents, eliminating the need to fetch parent data for access control. This is particularly important for maintaining atomicity in transactions and batches.\n\n**Rooms and Reservations:** Rooms are stored in a root-level collection `/rooms`. Reservations are stored in a root-level collection `/reservations`. The Reservation document contains the `guestId`, and `roomId` which can be used to query the data.\n\n**QAPs (Rules are not Filters):** The structure facilitates secure `list` operations. Guests can access their own reservations by quering the `reservations` collection with their own `guestId`.\n\n**Invariants:** The structure supports the integrity of ownership, timestamps, and denormalized data."
   }
 }

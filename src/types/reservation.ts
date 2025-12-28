@@ -9,15 +9,13 @@ export interface Reservation {
   roomTitle: string;
   guestName: string;
   guestEmail: string;
-  guestNic: string;
+  idCardNumber: string;
   guestPhone: string;
-  checkInDate: Timestamp; 
-  checkOutDate: Timestamp;
-  adults: number;
-  children: number;
-  totalPrice: number;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  checkInDate: Timestamp | string; 
+  checkOutDate: Timestamp | string;
+  numberOfGuests: number;
+  totalCost: number;
+  bookingDate: Timestamp;
   status: ReservationStatus;
   specialRequests?: string;
 }
