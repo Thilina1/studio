@@ -43,12 +43,12 @@ function BookingsListComponent() {
   const { data: reservations, isLoading: isLoadingReservations } = useCollection<Reservation>(reservationsCollectionRef);
 
   const processedRooms = useMemo(() => {
-    if (!rooms || !checkIn || !checkOut) {
+    if (isLoadingReservations || !rooms || !checkIn || !checkOut) {
       return rooms?.map(room => ({ ...room, isAvailable: false, nextAvailableDates: [], bookedDates: [] })) || [];
     }
-
-    if (!reservations) { // Still loading reservations
-        return [];
+  
+    if (!reservations) { // Still loading or no reservations found
+        return rooms.map(room => ({ ...room, isAvailable: true, nextAvailableDates: [], bookedDates: [] }));
     }
 
     const selectedStart = parseISO(checkIn);
@@ -58,8 +58,9 @@ function BookingsListComponent() {
       const roomReservations = reservations
         .filter(res => res.roomId === room.id && res.status === 'confirmed')
         .map(res => {
-            const checkInDate = parseISO(res.checkInDate);
-            const checkOutDate = parseISO(res.checkOutDate);
+            // By appending 'T00:00:00Z', we ensure parsing happens in UTC, avoiding timezone issues.
+            const checkInDate = parseISO(res.checkInDate + 'T00:00:00Z');
+            const checkOutDate = parseISO(res.checkOutDate + 'T00:00:00Z');
             return {
                 start: checkInDate,
                 end: checkOutDate
@@ -100,7 +101,7 @@ function BookingsListComponent() {
 
       return { ...room, isAvailable: false, nextAvailableDates, bookedDates };
     });
-  }, [rooms, reservations, checkIn, checkOut]);
+  }, [rooms, reservations, checkIn, checkOut, isLoadingReservations]);
 
   const isLoading = isLoadingRooms || isLoadingReservations;
 
