@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -14,13 +14,20 @@ export function BookingForm() {
     const router = useRouter();
     const { toast } = useToast();
 
-    const [checkInDate, setCheckInDate] = useState<Date | undefined>(new Date());
-    const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(addDays(new Date(), 1));
+    const [checkInDate, setCheckInDate] = useState<Date | undefined>(undefined);
+    const [checkOutDate, setCheckOutDate] = useState<Date | undefined>(undefined);
     const [guests, setGuests] = useState({
         adults: 2,
         children: 0,
     });
     const [isGuestsPopoverOpen, setIsGuestsPopoverOpen] = useState(false);
+
+    useEffect(() => {
+      // Set initial dates only on the client to avoid hydration mismatch
+      const today = new Date();
+      setCheckInDate(today);
+      setCheckOutDate(addDays(today, 1));
+    }, []);
 
 
   const handleGuestChange = (type: 'adults' | 'children', operation: 'increment' | 'decrement') => {
@@ -48,8 +55,11 @@ export function BookingForm() {
 
     const checkInString = format(checkInDate, 'yyyy-MM-dd');
     const checkOutString = format(checkOutDate, 'yyyy-MM-dd');
+    const adults = guests.adults;
+    const children = guests.children;
 
-    router.push(`/bookings?checkIn=${checkInString}&checkOut=${checkOutString}&adults=${guests.adults}&children=${guests.children}`);
+
+    router.push(`/bookings?checkIn=${checkInString}&checkOut=${checkOutString}&adults=${adults}&children=${children}`);
   };
 
   return (
